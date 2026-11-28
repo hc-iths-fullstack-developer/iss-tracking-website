@@ -1,7 +1,7 @@
 // This module handles interval controls on the dashboard
 // It shows/hides the interval field
 // It updates the interval in seconds that refreshes the API
-import { toggleIntervalEditing } from './dashboard.js';
+import { toggleIntervalEditing } from '../dashboard.js';
 
 const initializeIntervalController = (updateISSInterval, getISSInterval) => {
   // Get DOM Elements

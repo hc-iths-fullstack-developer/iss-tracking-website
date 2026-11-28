@@ -16,8 +16,8 @@ import 'maplibre-theme/modern.css';
 // workerUrl: lets Vite bundle the worker correctly.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 // https://makewithmaplibre.com/globe/
-import { daylightProtocol } from './map/protocols.js';
-import { mapStyle } from './map/style.js';
+import { daylightProtocol } from '../map/protocols.js';
+import { mapStyle } from '../map/style.js';
 
 // 1. Registration of necessary functions from the MapLibre Library
 // https://maplibre.org/maplibre-gl-js/docs/API/functions/addProtocol/

@@ -1,6 +1,6 @@
 // This module is the central controller.
 // It coordinates the API connection, map initialization and dashboard integration.
-import { getISSData } from './api-client.js';
+import { getISSData } from '../api-client.js';
 import { removeISSMarker, updateISSMarker } from './map-controller.js';
 import {
   updateDashboard,
@@ -11,9 +11,9 @@ import {
   toggleTelemetry,
   toggleStatusElements,
   resetDashboard,
-} from './dashboard.js';
+} from '../dashboard.js';
 import { toggleUpdateButton } from './update-controller.js';
-import { getStorageItem, setStorageItem } from './helpers/storage-manager.js';
+import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
 
 // Shared variables
 let connected = false;
