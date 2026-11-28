@@ -21,4 +21,23 @@ const getISSData = async () => {
   }
 };
 
-export { getISSData };
+const CITIES_TJÄNST_URL = 'https://avancera.app/cities';
+
+// 2. Create fetch data from API function
+const getCitiesData = async () => {
+  // On success:
+  // Return data (as an object)
+  try {
+    const response = await axios.get(CITIES_TJÄNST_URL);
+    const data = response.data;
+    return data;
+
+    // On failure:
+    // Log the error in console
+  } catch (error) {
+    console.error('Could not retrieve cities data:', error);
+    return null;
+  }
+};
+
+export { getCitiesData, getISSData };
