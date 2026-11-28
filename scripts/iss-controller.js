@@ -22,6 +22,7 @@ let countdownTimer = null;
 let nextUpdateTime = null;
 let updateTimeout = null;
 let map = null;
+let requestInProgress = false;
 
 // Set and get the interval from local storage
 // If no value use default in ms
@@ -40,36 +41,33 @@ let updateInterval =
 
 // Fetch and display ISS data
 const updateISSPosition = async () => {
-  console.log('ISS update started:', new Date().toLocaleTimeString());
-  // Get data from a Promise
-  const data = await getISSData();
-
   // Stop here if the user has disconnected or if an update is in progress
   // so that another update isn't scheduled
-  if (!connecting) {
-    return;
-  }
+  if (requestInProgress) return;
+  // Mark the request as in progress
+  requestInProgress = true;
 
-  // On failure:
-  if (!data || !map) {
-    connected = false;
-    // Reset countdown (5s) if the API request fails for whatever reason
-    nextUpdateTime = Date.now() + updateInterval;
-    // Try to fetch the API again recursively (in 5s)
-    console.log('Next update scheduled in:', updateInterval, 'ms');
-    console.log('Scheduling timeout:', updateTimeout);
-    updateTimeout = setTimeout(updateISSPosition, updateInterval);
-    // Set error connection status
-    updateConnectionStatus('error');
-    return;
-  }
-
-  // On success:
-  if (data) {
+  try {
+    // Get data from a Promise
+    const data = await getISSData();
+    // Stop here if the user has disconnected
+    if (!connecting) return;
+    // On failure:
+    if (!data || !map) {
+      connected = false;
+      // Reset countdown if the API request fails for whatever reason
+      nextUpdateTime = nextUpdateTime = Date.now() + updateInterval;
+      // Schedule the next attempt
+      updateTimeout = setTimeout(updateISSPosition, updateInterval);
+      // Set error connection status
+      updateConnectionStatus('error');
+      return;
+    }
+    // On success:
     connected = true;
-    // Show and update the ISS marker on the map with the current API coordinates
+    // Show and update the ISS marker on the map
     updateISSMarker(map, data.latitude, data.longitude);
-    // Reset countdown to next update deadline (5s)
+    // Reset countdown to next update deadline
     nextUpdateTime = Date.now() + updateInterval;
     // Start countdown (only if it isn't already running)
     if (!countdownTimer) {
@@ -81,9 +79,7 @@ const updateISSPosition = async () => {
         updateCountdown(Math.max(0, remainingTime));
       }, 1000);
     }
-    // Call the API again recursively (in 5s)
-    console.log('Next update scheduled in:', updateInterval, 'ms');
-    console.log('Scheduling timeout:', updateTimeout);
+    // Schedule the next API request
     updateTimeout = setTimeout(updateISSPosition, updateInterval);
     // Show status and telemetry elements
     toggleTelemetry(true);
@@ -94,11 +90,24 @@ const updateISSPosition = async () => {
     updateDashboard(data);
     updateLastUpdate();
     updateConnectionStatus('live');
-    // Enable updateButton
+    // Enable update button
     toggleUpdateButton(true);
     // Display initial countdown immediately for UI improvement
     // as countDownTimer does not execute for the first 1s
     updateCountdown(updateInterval / 1000);
+  } catch (error) {
+    console.error('Error updating ISS position:', error);
+    if (!connecting) return;
+    connected = false;
+    // Set error connection status
+    updateConnectionStatus('error');
+    // Reset countdown deadline
+    nextUpdateTime = Date.now() + updateInterval;
+    // Schedule another attempt
+    updateTimeout = setTimeout(updateISSPosition, updateInterval);
+  } finally {
+    // Mark the request as finished
+    requestInProgress = false;
   }
 };
 
@@ -165,9 +174,10 @@ const updateISSInterval = (seconds) => {
 // Request an immediate ISS update
 const requestImmediateUpdate = () => {
   console.log('Manual update requested');
-  if (!connecting) return;
+  // Dismiss if an existing request is in progress
+  // or if not connecting to the API (that is not connected yet)
+  if (!connecting || requestInProgress) return;
   // Clear the existing timeout
-  // so that there are no two scheduled updates
   clearTimeout(updateTimeout);
   updateTimeout = null;
   // Hide data elements while loading
@@ -177,6 +187,7 @@ const requestImmediateUpdate = () => {
   toggleLoaders(true);
   // Show connecting status
   updateConnectionStatus('connecting');
+  // Update ISS position
   updateISSPosition();
 };
 
