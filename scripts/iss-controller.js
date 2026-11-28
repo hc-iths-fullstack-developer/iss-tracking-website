@@ -56,7 +56,7 @@ const updateISSPosition = async () => {
     if (!data || !map) {
       connected = false;
       // Reset countdown if the API request fails for whatever reason
-      nextUpdateTime = nextUpdateTime = Date.now() + updateInterval;
+      nextUpdateTime = Date.now() + updateInterval;
       // Schedule the next attempt
       updateTimeout = setTimeout(updateISSPosition, updateInterval);
       // Set error connection status
