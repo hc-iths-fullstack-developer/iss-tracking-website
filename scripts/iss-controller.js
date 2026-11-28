@@ -40,6 +40,7 @@ let updateInterval =
 
 // Fetch and display ISS data
 const updateISSPosition = async () => {
+  console.log('ISS update started:', new Date().toLocaleTimeString());
   // Get data from a Promise
   const data = await getISSData();
 
@@ -55,6 +56,8 @@ const updateISSPosition = async () => {
     // Reset countdown (5s) if the API request fails for whatever reason
     nextUpdateTime = Date.now() + updateInterval;
     // Try to fetch the API again recursively (in 5s)
+    console.log('Next update scheduled in:', updateInterval, 'ms');
+    console.log('Scheduling timeout:', updateTimeout);
     updateTimeout = setTimeout(updateISSPosition, updateInterval);
     // Set error connection status
     updateConnectionStatus('error');
@@ -79,6 +82,8 @@ const updateISSPosition = async () => {
       }, 1000);
     }
     // Call the API again recursively (in 5s)
+    console.log('Next update scheduled in:', updateInterval, 'ms');
+    console.log('Scheduling timeout:', updateTimeout);
     updateTimeout = setTimeout(updateISSPosition, updateInterval);
     // Show status and telemetry elements
     toggleTelemetry(true);
@@ -155,20 +160,11 @@ const updateISSInterval = (seconds) => {
   updateInterval = seconds * 1000;
   // Save selected interval to local storage
   setStorageItem('updateInterval', updateInterval);
-  if (connecting) {
-    // Reset timeout
-    clearTimeout(updateTimeout);
-    // Set the future update time
-    nextUpdateTime = Date.now() + updateInterval;
-    // Update countdown display
-    updateCountdown(seconds);
-    // Call the API (in 5s) after resetting the countdown
-    updateTimeout = setTimeout(updateISSPosition, updateInterval);
-  }
 };
 
 // Request an immediate ISS update
 const requestImmediateUpdate = () => {
+  console.log('Manual update requested');
   if (!connecting) return;
   // Clear the existing timeout
   // so that there are no two scheduled updates
