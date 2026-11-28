@@ -133,9 +133,9 @@ const toggleConnection = () => {
     nextUpdateTime = null;
     // Remove map marker
     removeISSMarker();
-    // Show and set data elements to placeholders
-    toggleTelemetry(true);
-    toggleStatusElements(true);
+    // Show placeholders and hide data elements
+    toggleTelemetry(false);
+    toggleStatusElements(false);
     // Hide loaders
     toggleLoaders(false);
     // Show disconnected status

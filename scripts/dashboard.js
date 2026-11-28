@@ -1,19 +1,47 @@
 // This module receives and displays data on the dashboard
 // It shows, hides and updates elements that display data
 // As well as loading elements, status elements and placeholders
-const altitudeElement = document.querySelector('#iss-altitude');
-const velocityElement = document.querySelector('#iss-velocity');
-const latitudeElement = document.querySelector('#iss-latitude');
-const longitudeElement = document.querySelector('#iss-longitude');
-const apiConnectionElement = document.querySelector('#api-connection');
-const lastUpdateElement = document.querySelector('#last-update');
-const nextUpdateElement = document.querySelector('#next-update');
-const nextUpdateLoaderElement = document.querySelector('#next-update-loader');
-const setIntervalFieldElement = document.querySelector('#set-interval-field');
+
+// Data Elements
+const altitudeDataElement = document.querySelector('#iss-altitude-data');
+const latitudeDataElement = document.querySelector('#iss-latitude-data');
+const longitudeDataElement = document.querySelector('#iss-longitude-data');
+const velocityDataElement = document.querySelector('#iss-velocity-data');
+// Status Elements
+const apiConnectionStatusElement = document.querySelector(
+  '#api-connection-status',
+);
 const connectionIndicatorElement = document.querySelector(
   '#connection-indicator',
 );
-const loadingElements = document.querySelectorAll('.dot-loader');
+const lastUpdateStatusElement = document.querySelector('#last-update-status');
+const nextUpdateStatusElement = document.querySelector('#next-update-status');
+// Form Elements
+const setIntervalFieldElement = document.querySelector('#set-interval-field');
+// Placeholders
+const altitudePlaceholderElement = document.querySelector(
+  '#iss-altitude-placeholder',
+);
+const latitudePlaceholderElement = document.querySelector(
+  '#iss-latitude-placeholder',
+);
+const longitudePlaceholderElement = document.querySelector(
+  '#iss-longitude-placeholder',
+);
+const velocityPlaceholderElement = document.querySelector(
+  '#iss-velocity-placeholder',
+);
+const lastUpdatePlaceholderElement = document.querySelector(
+  '#last-update-placeholder',
+);
+const nextUpdatePlaceholderElement = document.querySelector(
+  '#next-update-placeholder',
+);
+// Loaders
+const nextUpdateLoaderElement = document.querySelector('#next-update-loader');
+const loadingElements = document.querySelectorAll(
+  '.dot-loader:not(#next-update-loader)',
+);
 
 // Shared visibility state
 let loadersVisible = false;
@@ -21,33 +49,60 @@ let telemetryVisible = false;
 let statusElementsVisible = false;
 let intervalEditing = false;
 
-// Apply dashboard visibility
-const updateDashboardVisibility = () => {
-  // Show or hide all loaders
-  loadingElements.forEach((element) => {
-    element.classList.toggle('hidden', !loadersVisible);
-  });
-  // Show or hide telemetry elements
-  const telemetryElements = [
-    altitudeElement,
-    velocityElement,
-    latitudeElement,
-    longitudeElement,
+// Toggles between placeholders and data
+const updateTelemetryVisibility = () => {
+  const telemetryPlaceholders = [
+    altitudePlaceholderElement,
+    velocityPlaceholderElement,
+    latitudePlaceholderElement,
+    longitudePlaceholderElement,
   ];
-  telemetryElements.forEach((element) => {
-    element.classList.toggle('hidden', !telemetryVisible);
+  const telemetryData = [
+    altitudeDataElement,
+    velocityDataElement,
+    latitudeDataElement,
+    longitudeDataElement,
+  ];
+  telemetryPlaceholders.forEach((element) => {
+    element.classList.toggle('hidden', telemetryVisible || loadersVisible);
   });
-  // Show or hide status elements
-  lastUpdateElement.classList.toggle('hidden', !statusElementsVisible);
-  // Show or hide Next Update element
-  nextUpdateElement.classList.toggle(
+  telemetryData.forEach((element) => {
+    element.classList.toggle('hidden', !telemetryVisible || loadersVisible);
+  });
+};
+
+// Toggle between status placeholders and data
+const updateStatusVisibility = () => {
+  lastUpdatePlaceholderElement.classList.toggle(
+    'hidden',
+    statusElementsVisible || loadersVisible,
+  );
+  lastUpdateStatusElement.classList.toggle('hidden', !statusElementsVisible);
+  nextUpdatePlaceholderElement.classList.toggle(
+    'hidden',
+    statusElementsVisible || loadersVisible || intervalEditing,
+  );
+  nextUpdateStatusElement.classList.toggle(
     'hidden',
     !statusElementsVisible || intervalEditing,
   );
+};
+
+// Change dashboard visibility
+const updateDashboardVisibility = () => {
+  // Show/hide Loaders
+  loadingElements.forEach((element) => {
+    element.classList.toggle('hidden', !loadersVisible);
+  });
+  // Toggle Telemetry visibility
+  updateTelemetryVisibility();
+  // Toggle Status
+  updateStatusVisibility();
   nextUpdateLoaderElement.classList.toggle(
     'hidden',
     !loadersVisible || intervalEditing,
   );
+  // Toggle Interval input if editing
   setIntervalFieldElement.classList.toggle('hidden', !intervalEditing);
 };
 
@@ -72,18 +127,30 @@ const toggleStatusElements = (visible) => {
 // Enable or disable interval editing
 const toggleIntervalEditing = (editing) => {
   intervalEditing = editing;
-  updateDashboardVisibility();
+  nextUpdatePlaceholderElement.classList.toggle(
+    'hidden',
+    statusElementsVisible || loadersVisible || intervalEditing,
+  );
+  nextUpdateStatusElement.classList.toggle(
+    'hidden',
+    !statusElementsVisible || intervalEditing,
+  );
+  nextUpdateLoaderElement.classList.toggle(
+    'hidden',
+    !loadersVisible || intervalEditing,
+  );
+  setIntervalFieldElement.classList.toggle('hidden', !intervalEditing);
 };
 
 // Reset dashboard data to placeholders
 const resetDashboard = () => {
-  const placeholderText = '--';
-  altitudeElement.textContent = placeholderText;
-  velocityElement.textContent = placeholderText;
-  latitudeElement.textContent = placeholderText;
-  longitudeElement.textContent = placeholderText;
-  lastUpdateElement.textContent = placeholderText;
-  nextUpdateElement.textContent = placeholderText;
+  const placeholderText = '';
+  altitudeDataElement.textContent = placeholderText;
+  velocityDataElement.textContent = placeholderText;
+  latitudeDataElement.textContent = placeholderText;
+  longitudeDataElement.textContent = placeholderText;
+  lastUpdateStatusElement.textContent = placeholderText;
+  nextUpdateStatusElement.textContent = placeholderText;
 };
 
 // Update connection status elements
@@ -107,21 +174,21 @@ const updateConnectionStatus = (status) => {
     },
   };
   const currentStatus = statuses[status];
-  apiConnectionElement.textContent = currentStatus.text;
+  apiConnectionStatusElement.textContent = currentStatus.text;
   connectionIndicatorElement.className = `connection-indicator ${currentStatus.className}`;
 };
 
 // Update countdown timer display
 const updateCountdown = (seconds) => {
-  nextUpdateElement.textContent = `${seconds}s`;
+  nextUpdateStatusElement.textContent = `${seconds}s`;
 };
 
 // Update ISS telemetry with data
 const updateDashboard = (data) => {
-  altitudeElement.textContent = data.altitude.toFixed(2);
-  latitudeElement.textContent = data.latitude.toFixed(4);
-  longitudeElement.textContent = data.longitude.toFixed(4);
-  velocityElement.textContent = data.velocity.toLocaleString('en-GB', {
+  altitudeDataElement.textContent = data.altitude.toFixed(2);
+  latitudeDataElement.textContent = data.latitude.toFixed(4);
+  longitudeDataElement.textContent = data.longitude.toFixed(4);
+  velocityDataElement.textContent = data.velocity.toLocaleString('en-GB', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -129,7 +196,7 @@ const updateDashboard = (data) => {
 
 // Update last update timestamp
 const updateLastUpdate = () => {
-  lastUpdateElement.textContent = new Date().toLocaleTimeString('en-GB');
+  lastUpdateStatusElement.textContent = new Date().toLocaleTimeString('en-GB');
 };
 
 export {
