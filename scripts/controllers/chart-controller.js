@@ -23,11 +23,13 @@ const createHistoryChart = (canvas, history, property, label, axisTitle) => {
 
   // Create vertical gradient
   const gradient = canvas.getContext('2d').createLinearGradient(0, 0, 0, 100);
-
   gradient.addColorStop(0, 'rgba(0, 191, 255, 0.1)');
   gradient.addColorStop(1, 'rgba(0, 191, 255, 0)');
+  const BORDER_COLOR = '#00f7ff'; // var(--color-accent)
+  const BG_COLOR = '#1b1e22'; // var(--color-card-bg)
+  const GRID_BORDER_COLOR = '#2e333888';
 
-  // Initialise a new chart
+  // Initialise and configure a new chart
   return new Chart(canvas, {
     type: 'line',
     data: {
@@ -35,23 +37,41 @@ const createHistoryChart = (canvas, history, property, label, axisTitle) => {
         {
           label,
           data: chartData,
-          pointRadius: 0,
           borderWidth: 2,
-          borderColor: '#00f7ff',
+          borderColor: BORDER_COLOR,
           backgroundColor: gradient,
+          clip: false,
           fill: 'start',
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: BORDER_COLOR,
+          pointHoverBorderWidth: 1,
           tension: 0.3,
         },
       ],
     },
     options: {
-      responsive: true,
+      interaction: {
+        mode: 'nearest',
+        intersect: false,
+      },
       maintainAspectRatio: false,
       plugins: {
         legend: {
           display: false,
         },
+        tooltip: {
+          borderWidth: 0,
+          boxPadding: 10, // var(--spacing-xs)
+          callbacks: {
+            labelColor: () => ({
+              borderColor: BORDER_COLOR,
+              backgroundColor: BG_COLOR,
+            }),
+          },
+        },
       },
+      responsive: true,
       scales: {
         x: {
           type: 'time',
@@ -65,10 +85,10 @@ const createHistoryChart = (canvas, history, property, label, axisTitle) => {
             stepSize: 1,
           },
           grid: {
-            color: '#2e333888',
+            color: GRID_BORDER_COLOR,
           },
           border: {
-            color: '#2e333888',
+            color: GRID_BORDER_COLOR,
           },
         },
         y: {
@@ -77,10 +97,10 @@ const createHistoryChart = (canvas, history, property, label, axisTitle) => {
             text: axisTitle,
           },
           grid: {
-            color: '#2e333888',
+            color: GRID_BORDER_COLOR,
           },
           border: {
-            color: '#2e333888',
+            color: GRID_BORDER_COLOR,
           },
         },
       },
