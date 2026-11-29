@@ -10,7 +10,7 @@ import { initializeIntervalController } from './controllers/interval-controller.
 import { initializeUpdateController } from './controllers/update-controller.js';
 
 // Initialize a map instance
-const map = initializeISSMap();
+const realisticMap = initializeISSMap();
 
 // Add missing attrs to links in the attribution element of map libre
 // After the map has been initialized
@@ -28,7 +28,7 @@ observer.observe(attributionElement, {
 });
 
 // Initialize ISS controller
-initializeISSController(map);
+initializeISSController(realisticMap);
 
 // Initialize interval controller
 initializeIntervalController(updateISSInterval, getISSInterval);
