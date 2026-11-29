@@ -14,6 +14,7 @@ import {
 } from '../dashboard.js';
 import { toggleUpdateButton } from './update-controller.js';
 import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
+import { getISSHistory } from './history-controller.js';
 
 // Shared variables
 let connected = false;
@@ -23,6 +24,7 @@ let nextUpdateTime = null;
 let updateTimeout = null;
 let map = null;
 let requestInProgress = false;
+let historyRequested = false;
 
 // Set and get the interval from local storage
 // If no value use default in ms
@@ -38,6 +40,17 @@ let updateInterval =
   savedInterval <= 60000
     ? savedInterval
     : DEFAULT_INTERVAL;
+
+// Get historical ISS data
+const loadISSHistory = async () => {
+  try {
+    const history = await getISSHistory();
+    if (!history) return;
+    console.table(history);
+  } catch (error) {
+    console.error('Error retrieving historical ISS data:', error);
+  }
+};
 
 // Fetch and display ISS data
 const updateISSPosition = async () => {
@@ -65,6 +78,11 @@ const updateISSPosition = async () => {
     }
     // On success:
     connected = true;
+    // Request historical data once per connection
+    if (!historyRequested) {
+      historyRequested = true;
+      loadISSHistory();
+    }
     // Show and update the ISS marker on the map
     updateISSMarker(map, data.latitude, data.longitude);
     // Reset countdown to next update deadline
@@ -118,6 +136,7 @@ const toggleConnection = () => {
 
   if (!connecting) {
     connecting = true;
+    historyRequested = false;
     // Hide data elements while loading
     toggleTelemetry(false);
     toggleStatusElements(false);

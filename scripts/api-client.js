@@ -21,6 +21,37 @@ const getISSData = async () => {
   }
 };
 
+// Get historical ISS positions for a batch of timestamps
+const getHistoricalISSData = async (timestamps) => {
+  // On success:
+  // Return data (as an array)
+  try {
+    const response = await axios.get(
+      // satellites/[id]/positions
+      // Returns a list in which each entry contains position,
+      // velocity, and other related information about a satellite for a comma
+      // delimited list of timestamps (up to 10). [id] is required and should be
+      // the NORAD catalog id. For the ISS, that id is 25544.
+      `${ISS_API_URL}/positions`,
+      // Axios config obj with expected timestamps query parameter expected by the ISS API
+      {
+        params: {
+          timestamps: timestamps.join(','),
+        },
+      },
+    );
+
+    const data = response.data;
+    return data;
+
+    // On failure:
+    // Log the error in console
+  } catch (error) {
+    console.error('Could not retrieve historical ISS positions:', error);
+    return null;
+  }
+};
+
 const CITIES_TJÄNST_URL = 'https://avancera.app/cities';
 
 // 2. Create fetch data from API function
@@ -40,4 +71,4 @@ const getCitiesData = async () => {
   }
 };
 
-export { getCitiesData, getISSData };
+export { getCitiesData, getHistoricalISSData, getISSData };
