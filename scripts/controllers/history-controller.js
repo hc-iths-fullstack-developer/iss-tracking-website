@@ -2,11 +2,8 @@
 // It does so in a batch of 10 timestamps at a time (API limit)
 import { getHistoricalISSData } from '../api-client.js';
 
-// Interval between each timestamp in seconds (converted from 5mins)
-// 5 mins is a good resolution to plot meaningful data on a graph
-const TIMESTAMP_SAMPLE_INTERVAL = 5 * 60;
-// Total amount of timestamps to get (2hrs)
-const TIMESTAMP_SAMPLE_COUNT = 25;
+// Total historical window in seconds (10mins)
+const HISTORY_WINDOW = 10 * 60;
 // Amount of timestamps to get at a time
 const TIMESTAMP_SAMPLE_BATCH_SIZE = 10;
 
@@ -16,18 +13,24 @@ const wait = (milliseconds) => {
 };
 
 // Get historical ISS positions
-const getISSHistory = async () => {
+const getISSHistory = async (updateInterval) => {
+  // Convert update interval from milliseconds to seconds
+  const timestampSampleInterval = updateInterval / 1000;
+  // Calculate the total amount of timestamps needed
+  // Include the current timestamp
+  const timestampSampleCount =
+    Math.floor(HISTORY_WINDOW / timestampSampleInterval) + 1;
   // Generate timestamps
   const timestamps = [];
   // Convert current timestamp to seconds
   // Remove decimals
   const currentTimestamp = Math.floor(Date.now() / 1000);
-  // Iterate over the set amount of timestamps
-  // Increasing the interval by 5 mins each time (index * interval) for each one
+  // Iterate over the calculated amount of timestamps
+  // Increasing the interval by the selected update interval each time
   // Subtract the increased interval from current time
   // to get a timestamp in the past
-  for (let index = 0; index < TIMESTAMP_SAMPLE_COUNT; index++) {
-    const timestamp = currentTimestamp - index * TIMESTAMP_SAMPLE_INTERVAL;
+  for (let index = 0; index < timestampSampleCount; index++) {
+    const timestamp = currentTimestamp - index * timestampSampleInterval;
     timestamps.push(timestamp);
   }
   // Invert the array from older to newer for the chart
@@ -58,22 +61,7 @@ const getISSHistory = async () => {
       await wait(1500);
     }
   }
-
   return historyData;
 };
 
-// Get the latest historical ISS position
-const getLatestISSHistoryPoint = async () => {
-  // Get current timestamp in seconds
-  const timestamp = Math.floor(Date.now() / 1000);
-
-  // Request a single historical data point
-  const data = await getHistoricalISSData([timestamp]);
-
-  // Return the data point or null on failure
-  if (!data || !data.length) return null;
-
-  return data[0];
-};
-
-export { getISSHistory, getLatestISSHistoryPoint };
+export { getISSHistory };

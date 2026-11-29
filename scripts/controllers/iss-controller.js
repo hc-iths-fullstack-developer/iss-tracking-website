@@ -15,10 +15,7 @@ import {
 } from '../dashboard.js';
 import { toggleUpdateButton } from './update-controller.js';
 import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
-import {
-  getISSHistory,
-  getLatestISSHistoryPoint,
-} from './history-controller.js';
+import { getISSHistory } from './history-controller.js';
 import { createISSCharts, updateISSCharts } from './chart-controller.js';
 
 // Shared variables
@@ -30,16 +27,16 @@ let updateTimeout = null;
 let map = null;
 let requestInProgress = false;
 let historyRequested = false;
-let historyUpdateTimeout = null;
 let historySession = 0;
-// Historical chart update interval (5 minutes in ms)
-const HISTORY_UPDATE_INTERVAL = 5 * 60 * 1000;
+let latestISSPosition = null;
+
 // Set and get the interval from local storage
 // If no value use default in ms
 const DEFAULT_INTERVAL = 5000;
 const savedInterval = Number(
   getStorageItem('updateInterval', DEFAULT_INTERVAL),
 );
+
 // Make sure the interval is between 5000 and 60000ms (inclusive)
 let updateInterval =
   Number.isInteger(savedInterval) &&
@@ -48,54 +45,22 @@ let updateInterval =
     ? savedInterval
     : DEFAULT_INTERVAL;
 
-// Schedule the next historical data update
-const scheduleHistoryUpdate = (session) => {
-  if (!connecting || session !== historySession) return;
-
-  historyUpdateTimeout = setTimeout(
-    () => updateISSHistory(session),
-    HISTORY_UPDATE_INTERVAL,
-  );
-};
-
-// Fetch and update historical ISS data
-const updateISSHistory = async (session) => {
-  try {
-    // Get the latest historical data point
-    const position = await getLatestISSHistoryPoint();
-
-    // Stop if disconnected or a new connection has started
-    if (!connecting || session !== historySession) return;
-
-    // Stop here if the request failed
-    if (!position) return;
-
-    // Update all historical charts
-    updateISSCharts(position);
-  } catch (error) {
-    console.error('Error updating historical ISS data:', error);
-  } finally {
-    // Schedule the next update after the current request finishes
-    scheduleHistoryUpdate(session);
-  }
-};
-
 // Get historical ISS data
 const loadISSHistory = async (session) => {
   try {
-    const history = await getISSHistory();
-
-    if (!history) return;
-
+    // Use the selected update interval to retrieve historical data
+    const history = await getISSHistory(updateInterval);
     // Stop if disconnected or a new connection has started
     if (!connecting || session !== historySession) return;
-
+    // Stop if no historical data is available
+    if (!history) return;
     // Create historical charts
     createISSCharts(history);
     toggleChartLoaders(false);
-
-    // Start recurring historical updates
-    scheduleHistoryUpdate(session);
+    // Add the latest live position if it arrived while history was loading
+    if (latestISSPosition) {
+      updateISSCharts(latestISSPosition);
+    }
   } catch (error) {
     console.error('Error retrieving historical ISS data:', error);
   }
@@ -127,6 +92,8 @@ const updateISSPosition = async () => {
     }
     // On success:
     connected = true;
+    // Store the latest live position
+    latestISSPosition = data;
     // Request historical data once per connection
     if (!historyRequested) {
       historyRequested = true;
@@ -155,6 +122,8 @@ const updateISSPosition = async () => {
     toggleLoaders(false);
     // Show and set data elements to a readable format
     updateDashboard(data);
+    // Update historical charts with the latest live telemetry
+    updateISSCharts(data);
     updateLastUpdate();
     updateConnectionStatus('live');
     // Enable update button
@@ -186,6 +155,7 @@ const toggleConnection = () => {
   if (!connecting) {
     connecting = true;
     historyRequested = false;
+    latestISSPosition = null;
     historySession++;
     // Hide data elements while loading
     toggleTelemetry(false);
@@ -209,9 +179,8 @@ const toggleConnection = () => {
     connected = false;
     // Invalidate pending historical requests
     historySession++;
-    // Stop recurring historical updates
-    clearTimeout(historyUpdateTimeout);
-    historyUpdateTimeout = null;
+    // Reset latest live position
+    latestISSPosition = null;
     // Reset countdown
     clearInterval(countdownTimer);
     countdownTimer = null;

@@ -6,12 +6,16 @@ const altitudeChartElement = document.querySelector('#iss-altitude-chart');
 const latitudeChartElement = document.querySelector('#iss-latitude-chart');
 const longitudeChartElement = document.querySelector('#iss-longitude-chart');
 const velocityChartElement = document.querySelector('#iss-velocity-chart');
+
 // Set chart defaults
 Chart.defaults.font.family = 'Offside';
 Chart.defaults.font.size = 10;
+
 // Store chart instances
 let charts = [];
-const TIMESTAMP_SAMPLE_COUNT = 25;
+
+// Historical window in seconds (10mins)
+const HISTORY_WINDOW = 10 * 60;
 
 // Create a historical chart
 const createHistoryChart = (canvas, history, property, label, axisTitle) => {
@@ -77,14 +81,13 @@ const createHistoryChart = (canvas, history, property, label, axisTitle) => {
         x: {
           type: 'time',
           time: {
-            unit: 'hour',
+            unit: 'minute',
             displayFormats: {
-              hour: 'HH:mm',
+              minute: 'HH:mm',
             },
           },
-          ticks: {
-            stepSize: 1,
-          },
+          min: Date.now() - HISTORY_WINDOW * 1000,
+          max: Date.now(),
           grid: {
             color: GRID_BORDER_COLOR,
           },
@@ -111,9 +114,13 @@ const createHistoryChart = (canvas, history, property, label, axisTitle) => {
 
 // Create all ISS history charts
 const createISSCharts = (history) => {
+  // Stop if no historical data is available
+  if (!history || history.length === 0) return;
+
   // Destroys each Chart.js instance and releases its canvas on reconnect
   // As Chart.js needs a clear canvas before creating a chart
   charts.forEach((chart) => chart.destroy());
+
   // Empties the array to store new chart instances
   charts = [];
 
@@ -167,26 +174,43 @@ const updateISSCharts = (position) => {
   // Match each chart to its corresponding data property
   const properties = ['altitude', 'latitude', 'longitude', 'velocity'];
 
+  // Stop if charts have not been created or position data is invalid
+  if (!charts.length || !position || !Number.isFinite(position.timestamp)) {
+    return;
+  }
+
   // Update each chart
   charts.forEach((chart, index) => {
     const property = properties[index];
     const dataset = chart.data.datasets[0];
+    const timestamp = position.timestamp * 1000;
+
+    // Get the timestamp of the latest data point
+    const latestTimestamp = dataset.data[dataset.data.length - 1]?.x;
+
+    // Avoid adding duplicate or older data points
+    if (latestTimestamp && timestamp <= latestTimestamp) return;
 
     // Add the new data point
     dataset.data.push({
-      x: position.timestamp * 1000,
+      x: timestamp,
       y: position[property],
     });
 
-    // Keep a maximum of 25 data points (2hrs)
-    // Remove the oldest data point
-    if (dataset.data.length > TIMESTAMP_SAMPLE_COUNT) {
-      dataset.data.shift();
-    }
+    // Keep only data points within the 10-minute window
+    const oldestTimestamp = timestamp - HISTORY_WINDOW * 1000;
+    dataset.data = dataset.data.filter(
+      (point) => point.x >= oldestTimestamp,
+    );
 
-    // Update with animation
+    // Update chart time window
+    chart.options.scales.x.min = oldestTimestamp;
+    chart.options.scales.x.max = timestamp;
+
+    // Update without animation
     chart.update();
   });
 };
+
 
 export { createISSCharts, updateISSCharts };
