@@ -860,6 +860,13 @@ html {
     width: 100%;
   }
 
+  &.loader-map {
+    height: 100%;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
+  }
+
   span {
     animation: fade 1s linear infinite;
     background-color: var(--color-text);

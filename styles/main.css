@@ -731,6 +731,13 @@ html {
   width: 100%;
 }
 
+.dot-loader.loader-map {
+  height: 100%;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+}
+
 .dot-loader span {
   animation: fade 1s linear infinite;
   background-color: var(--color-text);

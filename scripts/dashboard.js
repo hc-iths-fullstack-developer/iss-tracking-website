@@ -38,10 +38,12 @@ const nextUpdatePlaceholderElement = document.querySelector(
   '#next-update-placeholder',
 );
 // Loaders
+const lastUpdateLoaderElement = document.querySelector('#last-update-loader');
 const nextUpdateLoaderElement = document.querySelector('#next-update-loader');
 const telemetryLoaders = document.querySelectorAll(
   '.loader-telemetry',
 );
+const mapLoaderElement = document.querySelector('#map-loader');
 
 const chartLoaders = document.querySelectorAll(
   '.loader-chart',
@@ -103,14 +105,16 @@ const updateDashboardVisibility = () => {
   chartLoaders.forEach((element) => {
     element.classList.toggle('hidden', !chartLoadersVisible);
   });
-  // Toggle Telemetry visibility
-  updateTelemetryVisibility();
-  // Toggle Status
-  updateStatusVisibility();
   nextUpdateLoaderElement.classList.toggle(
     'hidden',
     !loadersVisible || intervalEditing,
   );
+  lastUpdateLoaderElement.classList.toggle('hidden', !loadersVisible);
+  mapLoaderElement.classList.toggle('hidden', !loadersVisible);
+  // Toggle Telemetry visibility
+  updateTelemetryVisibility();
+  // Toggle Status
+  updateStatusVisibility();
   // Toggle Interval input if editing
   setIntervalFieldElement.classList.toggle('hidden', !intervalEditing);
 };

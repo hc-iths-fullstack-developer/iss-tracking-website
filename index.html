@@ -161,7 +161,10 @@
                         <div class="label-text label-small">Updated At:</div>
                         <div class="field-group-wrapper">
                           <div class="field-wrapper">
-                            <div class="dot-loader hidden">
+                            <div
+                              id="last-update-loader"
+                              class="dot-loader hidden"
+                            >
                               <span></span>
                               <span></span>
                               <span></span>
@@ -238,28 +241,16 @@
                   class="card map-wrapper"
                   role="region"
                   aria-label="Interactive globe showing Earth"
-                ></div>
-                <!-- Live video feed -->
-                <!-- <div class="card video-wrapper">
-                    <iframe
-                      class="video"
-                      src="https://www.youtube-nocookie.com/embed/M3HKLzjvKPc"
-                      title="Live video from the International Space Station — NASA"
-                      allow="
-                        accelerometer;
-                        autoplay;
-                        clipboard-write;
-                        encrypted-media;
-                        gyroscope;
-                        picture-in-picture;
-                        web-share;
-                      "
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                    >
-                    </iframe>
-                  </div> -->
-
+                >
+                  <div
+                    id="map-loader"
+                    class="dot-loader loader-map hidden"
+                  >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
                 <!-- ISS Telemetry -->
                 <div
                   id="iss-telemetry"
