@@ -62,4 +62,18 @@ const getISSHistory = async () => {
   return historyData;
 };
 
-export { getISSHistory };
+// Get the latest historical ISS position
+const getLatestISSHistoryPoint = async () => {
+  // Get current timestamp in seconds
+  const timestamp = Math.floor(Date.now() / 1000);
+
+  // Request a single historical data point
+  const data = await getHistoricalISSData([timestamp]);
+
+  // Return the data point or null on failure
+  if (!data || !data.length) return null;
+
+  return data[0];
+};
+
+export { getISSHistory, getLatestISSHistoryPoint };

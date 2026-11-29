@@ -11,6 +11,7 @@ Chart.defaults.font.family = 'Offside';
 Chart.defaults.font.size = 10;
 // Store chart instances
 let charts = [];
+const TIMESTAMP_SAMPLE_COUNT = 25;
 
 // Create a historical chart
 const createHistoryChart = (canvas, history, property, label, axisTitle) => {
@@ -161,4 +162,31 @@ const createISSCharts = (history) => {
   );
 };
 
-export { createISSCharts };
+// Add a new historical data point to all charts
+const updateISSCharts = (position) => {
+  // Match each chart to its corresponding data property
+  const properties = ['altitude', 'latitude', 'longitude', 'velocity'];
+
+  // Update each chart
+  charts.forEach((chart, index) => {
+    const property = properties[index];
+    const dataset = chart.data.datasets[0];
+
+    // Add the new data point
+    dataset.data.push({
+      x: position.timestamp * 1000,
+      y: position[property],
+    });
+
+    // Keep a maximum of 25 data points (2hrs)
+    // Remove the oldest data point
+    if (dataset.data.length > TIMESTAMP_SAMPLE_COUNT) {
+      dataset.data.shift();
+    }
+
+    // Update with animation
+    chart.update();
+  });
+};
+
+export { createISSCharts, updateISSCharts };
