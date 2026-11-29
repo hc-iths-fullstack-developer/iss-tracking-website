@@ -5,8 +5,8 @@ import { getHistoricalISSData } from '../api-client.js';
 // Interval between each timestamp in seconds (converted from 5mins)
 // 5 mins is a good resolution to plot meaningful data on a graph
 const TIMESTAMP_SAMPLE_INTERVAL = 5 * 60;
-// Total amount of timestamps to get (24hrs)
-const TIMESTAMP_SAMPLE_COUNT = 289;
+// Total amount of timestamps to get (2hrs)
+const TIMESTAMP_SAMPLE_COUNT = 25;
 // Amount of timestamps to get at a time
 const TIMESTAMP_SAMPLE_BATCH_SIZE = 10;
 

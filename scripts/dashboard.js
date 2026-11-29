@@ -38,16 +38,13 @@ const nextUpdatePlaceholderElement = document.querySelector(
   '#next-update-placeholder',
 );
 // Loaders
+const chartLoaders = document.querySelectorAll('.loader-chart');
 const lastUpdateLoaderElement = document.querySelector('#last-update-loader');
 const nextUpdateLoaderElement = document.querySelector('#next-update-loader');
-const telemetryLoaders = document.querySelectorAll(
-  '.loader-telemetry',
-);
+
 const mapLoaderElement = document.querySelector('#map-loader');
 
-const chartLoaders = document.querySelectorAll(
-  '.loader-chart',
-);
+const telemetryLoaders = document.querySelectorAll('.loader-telemetry');
 
 // Shared visibility state
 let loadersVisible = false;
@@ -97,11 +94,10 @@ const updateStatusVisibility = () => {
 
 // Change dashboard visibility
 const updateDashboardVisibility = () => {
-  // Show/hide telemetry loaders
+  // Show/hide loaders
   telemetryLoaders.forEach((element) => {
     element.classList.toggle('hidden', !loadersVisible);
   });
-  // Show/hide chart loaders
   chartLoaders.forEach((element) => {
     element.classList.toggle('hidden', !chartLoadersVisible);
   });

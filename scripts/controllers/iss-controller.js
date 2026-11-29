@@ -16,6 +16,7 @@ import {
 import { toggleUpdateButton } from './update-controller.js';
 import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
 import { getISSHistory } from './history-controller.js';
+import { createISSCharts } from './chart-controller.js';
 
 // Shared variables
 let connected = false;
@@ -47,7 +48,8 @@ const loadISSHistory = async () => {
   try {
     const history = await getISSHistory();
     if (!history) return;
-    console.table(history);
+    createISSCharts(history);
+    toggleChartLoaders(false);
   } catch (error) {
     console.error('Error retrieving historical ISS data:', error);
   }

@@ -134,7 +134,7 @@ const initializeISSMap = () => {
     rotationTimeoutId = null;
   };
 
-  // Resume automatic rotation after user interaction
+  // Resume automatic rotation after user interaction ends
   const resumeGlobe = (interaction) => {
     activeInteractions.delete(interaction);
     // Wait until all interactions have ended
