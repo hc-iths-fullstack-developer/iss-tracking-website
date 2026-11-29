@@ -109,13 +109,13 @@
             <article class="card">
               <div class="card-header">
                 <span class="card-icon icon-status"></span>
-                <h3 class="card-title">Status</h3>
+                <h3 class="card-title">API Status</h3>
               </div>
               <div class="card-contents">
                 <div class="grid">
                   <!-- col 1 -->
                   <div class="grid-cell">
-                    <div class="label-text">API Connection:</div>
+                    <div class="label-text label-small">Connection:</div>
                   </div>
                   <div class="grid-cell">
                     <div class="connect-disconnect-wrapper">
@@ -150,7 +150,7 @@
                   </div>
                   <!-- col 2 -->
                   <div class="grid-cell">
-                    <div class="label-text">Last Update At:</div>
+                    <div class="label-text label-small">Updated At:</div>
                   </div>
                   <div class="grid-cell">
                     <div class="dot-loader hidden">
@@ -181,7 +181,7 @@
                   </div>
                   <!-- col 3 -->
                   <div class="grid-cell">
-                    <div class="label-text">Next Update In:</div>
+                    <div class="label-text label-small">Update In:</div>
                   </div>
                   <div class="grid-cell">
                     <div
@@ -246,7 +246,7 @@
                     aria-label="Interactive globe showing Earth"
                   ></div>
                   <!-- Live video feed -->
-                  <div class="card video-wrapper">
+                  <!-- <div class="card video-wrapper">
                     <iframe
                       class="video"
                       src="https://www.youtube-nocookie.com/embed/M3HKLzjvKPc"
@@ -264,7 +264,7 @@
                       allowfullscreen
                     >
                     </iframe>
-                  </div>
+                  </div> -->
                 </div>
                 <!-- ISS Telemetry -->
                 <div
@@ -276,6 +276,7 @@
                       <span class="card-icon icon-altitude"></span>
                       <h3 class="card-title">Altitude</h3>
                     </div>
+                    <!-- Current telemetry -->
                     <div class="card-contents">
                       <div class="dot-loader loader-telemetry hidden">
                         <span></span>
@@ -293,12 +294,22 @@
                       ></span>
                       <span class="label-text">km</span>
                     </div>
+                    <!-- Historical chart -->
+                    <div class="card-chart">
+                      <div class="dot-loader loader-chart hidden">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <canvas id="iss-altitude-chart"></canvas>
+                    </div>
                   </article>
                   <article class="card">
                     <div class="card-header">
                       <span class="card-icon icon-velocity"></span>
                       <h3 class="card-title">Velocity</h3>
                     </div>
+                    <!-- Current telemetry -->
                     <div class="card-contents">
                       <div class="dot-loader loader-telemetry hidden">
                         <span></span>
@@ -316,12 +327,22 @@
                       ></span>
                       <span class="label-text">km/h</span>
                     </div>
+                    <!-- Historical chart -->
+                    <div class="card-chart">
+                      <div class="dot-loader loader-chart hidden">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <canvas id="iss-velocity-chart"></canvas>
+                    </div>
                   </article>
                   <article class="card">
                     <div class="card-header">
                       <span class="card-icon icon-latitude"></span>
                       <h3 class="card-title">Latitude</h3>
                     </div>
+                    <!-- Current telemetry -->
                     <div class="card-contents">
                       <div class="dot-loader loader-telemetry hidden">
                         <span></span>
@@ -339,12 +360,22 @@
                       ></span>
                       <span class="label-text">°</span>
                     </div>
+                    <!-- Historical chart -->
+                    <div class="card-chart">
+                      <div class="dot-loader loader-chart hidden">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <canvas id="iss-latitude-chart"></canvas>
+                    </div>
                   </article>
                   <article class="card">
                     <div class="card-header">
                       <span class="card-icon icon-longitude"></span>
                       <h3 class="card-title">Longitude</h3>
                     </div>
+                    <!-- Current telemetry -->
                     <div class="card-contents">
                       <div class="dot-loader loader-telemetry hidden">
                         <span></span>
@@ -361,6 +392,15 @@
                         class="data-text hidden"
                       ></span>
                       <span class="label-text">°</span>
+                    </div>
+                    <!-- Historical chart -->
+                    <div class="card-chart">
+                      <div class="dot-loader loader-chart hidden">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <canvas id="iss-longitude-chart"></canvas>
                     </div>
                   </article>
                 </div>

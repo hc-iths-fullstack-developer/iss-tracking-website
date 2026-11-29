@@ -283,6 +283,10 @@ html {
   line-height: var(--line-height-md);
 }
 
+.label-text.label-small {
+  font-size: var(--font-size-base);
+}
+
 .status-text {
   color: var(--color-text);
   font-family: "Saira Condensed", sans-serif;

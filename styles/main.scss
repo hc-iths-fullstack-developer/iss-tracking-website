@@ -406,6 +406,10 @@ html {
   font-weight: var(--font-weight-text);
   letter-spacing: var(--letter-space-sm);
   line-height: var(--line-height-md);
+
+  &.label-small {
+    font-size: var(--font-size-base);
+  }
 }
 
 .status-text {
