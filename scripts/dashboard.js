@@ -39,8 +39,12 @@ const nextUpdatePlaceholderElement = document.querySelector(
 );
 // Loaders
 const nextUpdateLoaderElement = document.querySelector('#next-update-loader');
-const loadingElements = document.querySelectorAll(
-  '.dot-loader:not(#next-update-loader)',
+const telemetryLoaders = document.querySelectorAll(
+  '.loader-telemetry',
+);
+
+const chartLoaders = document.querySelectorAll(
+  '.loader-chart',
 );
 
 // Shared visibility state
@@ -48,6 +52,7 @@ let loadersVisible = false;
 let telemetryVisible = false;
 let statusElementsVisible = false;
 let intervalEditing = false;
+let chartLoadersVisible = false;
 
 // Toggles between placeholders and data
 const updateTelemetryVisibility = () => {
@@ -90,9 +95,13 @@ const updateStatusVisibility = () => {
 
 // Change dashboard visibility
 const updateDashboardVisibility = () => {
-  // Show/hide Loaders
-  loadingElements.forEach((element) => {
+  // Show/hide telemetry loaders
+  telemetryLoaders.forEach((element) => {
     element.classList.toggle('hidden', !loadersVisible);
+  });
+  // Show/hide chart loaders
+  chartLoaders.forEach((element) => {
+    element.classList.toggle('hidden', !chartLoadersVisible);
   });
   // Toggle Telemetry visibility
   updateTelemetryVisibility();
@@ -109,6 +118,12 @@ const updateDashboardVisibility = () => {
 // Show or hide loaders
 const toggleLoaders = (visible) => {
   loadersVisible = visible;
+  updateDashboardVisibility();
+};
+
+// Show or hide chart loaders
+const toggleChartLoaders = (visible) => {
+  chartLoadersVisible = visible;
   updateDashboardVisibility();
 };
 
@@ -201,6 +216,7 @@ const updateLastUpdate = () => {
 
 export {
   resetDashboard,
+  toggleChartLoaders,
   toggleIntervalEditing,
   toggleLoaders,
   toggleStatusElements,

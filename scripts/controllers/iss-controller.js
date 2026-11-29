@@ -3,14 +3,15 @@
 import { getISSData } from '../api-client.js';
 import { removeISSMarker, updateISSMarker } from './map-controller.js';
 import {
-  updateDashboard,
-  updateConnectionStatus,
-  updateLastUpdate,
-  updateCountdown,
+  resetDashboard,
+  toggleChartLoaders,
   toggleLoaders,
   toggleTelemetry,
   toggleStatusElements,
-  resetDashboard,
+  updateConnectionStatus,
+  updateCountdown,
+  updateDashboard,
+  updateLastUpdate,
 } from '../dashboard.js';
 import { toggleUpdateButton } from './update-controller.js';
 import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
@@ -142,6 +143,7 @@ const toggleConnection = () => {
     toggleStatusElements(false);
     // Show loaders
     toggleLoaders(true);
+    toggleChartLoaders(true);
     // Show connecting status
     updateConnectionStatus('connecting');
     // Initial API request
@@ -171,6 +173,7 @@ const toggleConnection = () => {
     toggleStatusElements(false);
     // Hide loaders
     toggleLoaders(false);
+    toggleChartLoaders(false);
     // Show disconnected status
     updateConnectionStatus('disconnected');
     resetDashboard();
