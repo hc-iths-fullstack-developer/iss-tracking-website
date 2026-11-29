@@ -84,7 +84,8 @@
   --input-height: 2.875rem;
   --logo-size: 1.75rem;
   --map-height-base: 34rem;
-  --map-height-sm: 28rem;
+  --map-max-height: 34rem;
+  --map-min-height: 28rem;
   --margin-width-base: 0rem;
   --margin-width-sm: 3.125rem;
   --margin-width-md: 6.25rem;
@@ -204,7 +205,8 @@ html {
   font-weight: var(--font-weight-heading);
   letter-spacing: var(--letter-space-lg);
   line-height: var(--line-height-lg);
-  margin-block: 0;
+  margin-bottom: var(--spacing-base);
+  margin-top: var(--spacing-sm);
   text-transform: uppercase;
   z-index: var(--earth-index);
 }
@@ -527,7 +529,8 @@ html {
   .map-wrapper {
     aspect-ratio: 16/9;
     height: auto;
-    min-height: var(--map-height-sm);
+    min-height: var(--map-min-height);
+    max-height: var(--map-max-height);
   }
 }
 
