@@ -3,6 +3,7 @@ import { initializeOrbitMap } from './controllers/orbit-map-controller.js';
 import { initializeCitySearch } from './controllers/city-search-controller.js';
 import { addSavedCity } from './controllers/cities-controller.js';
 import { getAvanceraCitiesData } from './api-client.js';
+import { renderSavedCities } from './controllers/city-list-controller.js';
 
 // Initialize the orbit map
 initializeOrbitMap();
@@ -23,6 +24,5 @@ initializeCities();
 // Initialize city search
 initializeCitySearch((city) => {
   addSavedCity(city);
-
-  console.log('Selected city:', city);
+  renderSavedCities();
 });
