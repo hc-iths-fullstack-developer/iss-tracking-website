@@ -133,8 +133,8 @@
                   <span></span>
                 </div>
               </div>
-
             </section>
+
             <section
               id="cities"
               aria-labelledby="cities-title"
@@ -144,9 +144,34 @@
                 id="cities-title"
                 class="heading section-title"
               >
-                Cities
+                Observation Locations
               </h2>
-              <p class="paragraph">Manage your observation locations.</p>
+              <div class="card-group">
+                <!-- City search -->
+                <article class="card">
+                  <div class="card-header">
+                    <span class="card-icon icon-status"></span>
+                    <h3 class="card-title">City Search</h3>
+                  </div>
+                  <div
+                    id="city-search"
+                    class="city-search"
+                  ></div>
+                </article>
+                <!-- Saved cities -->
+                <article class="card">
+                  <div class="card-header">
+                    <span class="card-icon icon-status"></span>
+                    <h3 class="card-title">Saved Cities</h3>
+                  </div>
+                  <div class="card-contents">
+                    <ul
+                      id="saved-cities-list"
+                      aria-live="polite"
+                    ></ul>
+                  </div>
+                </article>
+              </div>
             </section>
           </div>
         </div>
