@@ -8,6 +8,7 @@
     "build": "npm run build:css && vite build"
   },
   "dependencies": {
+    "@maplibre/maplibre-gl-geocoder": "^1.9.5",
     "chart.js": "^4.6.2",
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.4.0",
