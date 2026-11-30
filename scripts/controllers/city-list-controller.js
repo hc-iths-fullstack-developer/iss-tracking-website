@@ -5,12 +5,13 @@ import {
   toggleFavouriteCity,
   toggleCityOnMap,
 } from './cities-controller.js';
+import { addCityMarker, removeCityMarker } from './orbit-map-controller.js';
 
 // Get the saved cities list element
 const savedCitiesList = document.getElementById('saved-cities-list');
 
 // Display saved cities
-const renderSavedCities = () => {
+const renderSavedCities = (map) => {
   if (!savedCitiesList) {
     return;
   }
@@ -43,7 +44,7 @@ const renderSavedCities = () => {
     favouriteButton.appendChild(favouriteButtonText);
     favouriteButton.addEventListener('click', () => {
       toggleFavouriteCity(city.id);
-      renderSavedCities();
+      renderSavedCities(map);
     });
     // Map visibility button
     const mapButton = document.createElement('button');
@@ -60,7 +61,12 @@ const renderSavedCities = () => {
     mapButton.appendChild(mapButtonText);
     mapButton.addEventListener('click', () => {
       toggleCityOnMap(city.id);
-      renderSavedCities();
+      if (city.isOnMap) {
+        removeCityMarker(city.id);
+      } else {
+        addCityMarker(map, city);
+      }
+      renderSavedCities(map);
     });
     // Remove button
     const removeButton = document.createElement('button');
@@ -74,7 +80,7 @@ const renderSavedCities = () => {
     removeButton.appendChild(removeButtonText);
     removeButton.addEventListener('click', () => {
       removeSavedCity(city.id);
-      renderSavedCities();
+      renderSavedCities(map);
     });
     // Add elements to the city list item.
     cityActions.append(favouriteButton, mapButton, removeButton);

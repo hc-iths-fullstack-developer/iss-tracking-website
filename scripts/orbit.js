@@ -42,8 +42,8 @@ initializeCities();
 // Initialize city search
 initializeCitySearch((city) => {
   addSavedCity(city);
-  renderSavedCities();
+  renderSavedCities(orbitMap);
 });
 
 // Display previously saved cities
-renderSavedCities();
+renderSavedCities(orbitMap);
