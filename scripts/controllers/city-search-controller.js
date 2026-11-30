@@ -77,6 +77,7 @@ const initializeCitySearch = (onCitySelect) => {
       longitude: coordinates[0],
     };
     onCitySelect(city);
+    geocoder.clear();
   });
   // Add the search control to the Cities panel.
   geocoder.addTo(searchContainer);
