@@ -1,12 +1,29 @@
 // This module initializes the orbit page
-import { initializeOrbitMap } from './controllers/orbit-map-controller.js';
+import {
+  addCityMarker,
+  initializeOrbitMap,
+} from './controllers/orbit-map-controller.js';
 import { initializeCitySearch } from './controllers/city-search-controller.js';
-import { addSavedCity } from './controllers/cities-controller.js';
+import {
+  addSavedCity,
+  getSavedCities,
+} from './controllers/cities-controller.js';
 import { getAvanceraCitiesData } from './api-client.js';
 import { renderSavedCities } from './controllers/city-list-controller.js';
 
 // Initialize the orbit map
-initializeOrbitMap();
+// Get cities and add markers
+const orbitMap = initializeOrbitMap();
+// MapLibre needs to finish loading its style
+orbitMap.on('load', () => {
+  const savedCities = getSavedCities();
+
+  savedCities.forEach((city) => {
+    if (city.isOnMap) {
+      addCityMarker(orbitMap, city);
+    }
+  });
+});
 
 // Retrieve cities from Avancera to use as initial suggestions
 const initializeCities = async () => {
@@ -19,7 +36,7 @@ const initializeCities = async () => {
   console.log('Available Avancera cities:', cities);
 };
 
-// Initialize Management of cities
+// Initialize management of cities
 initializeCities();
 
 // Initialize city search
