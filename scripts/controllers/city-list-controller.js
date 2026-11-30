@@ -32,12 +32,12 @@ const renderSavedCities = (map) => {
     const favouriteButtonIcon = document.createElement('span');
     const favouriteButtonText = document.createElement('span');
     const favouriteIconClass = city.isFavourite
-      ? ['button-icon', 'icon-favourite']
-      : ['button-icon', 'icon-unfavourite'];
+      ? ['button-icon', 'icon-unfavourite']
+      : ['button-icon', 'icon-favourite'];
     favouriteButtonIcon.classList.add(...favouriteIconClass);
     favouriteButtonText.textContent = city.isFavourite
-      ? 'Add Favourite'
-      : 'Remove Favourite';
+      ? 'Remove Favourite'
+      : 'Add Favourite';
     favouriteButtonText.classList.add('button-text');
     favouriteButton.classList.add('button');
     favouriteButton.appendChild(favouriteButtonIcon);
@@ -79,6 +79,7 @@ const renderSavedCities = (map) => {
     removeButton.appendChild(removeButtonIcon);
     removeButton.appendChild(removeButtonText);
     removeButton.addEventListener('click', () => {
+      removeCityMarker(city.id);
       removeSavedCity(city.id);
       renderSavedCities(map);
     });

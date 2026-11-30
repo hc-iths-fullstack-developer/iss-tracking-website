@@ -159,6 +159,8 @@ $p5-letter-space-6: -0.0243em;
 
   --chart-height: 9.375rem;
 
+  --city-item-width: 250px;
+
   --footer-min-height: 12.5rem;
   --footer-width: 100%;
   --footer-section-max-width: 20rem;
@@ -569,6 +571,7 @@ html {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-base);
+    width: var(--city-item-width);
   }
 }
 

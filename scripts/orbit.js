@@ -42,6 +42,7 @@ initializeCities();
 // Initialize city search
 initializeCitySearch((city) => {
   addSavedCity(city);
+  addCityMarker(orbitMap, city);
   renderSavedCities(orbitMap);
 });
 
