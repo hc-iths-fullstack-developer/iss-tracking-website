@@ -8,12 +8,24 @@ import {
   addSavedCity,
   getSavedCities,
 } from './controllers/cities-controller.js';
-import { getAvanceraCitiesData } from './api-client.js';
+import { getAvanceraCitiesData, getISSData } from './api-client.js';
 import { renderSavedCities } from './controllers/city-list-controller.js';
-
+import { updateISSMarker } from './controllers/main-map-controller.js';
 // Initialize the orbit map
 // Get cities and add markers
 const orbitMap = initializeOrbitMap();
+
+// Retrieve and update the ISS position.
+const updateISSPosition = async () => {
+  const issData = await getISSData();
+
+  if (!issData) {
+    return;
+  }
+
+  updateISSMarker(orbitMap, issData.latitude, issData.longitude);
+};
+
 // MapLibre needs to finish loading its style
 orbitMap.on('load', () => {
   const savedCities = getSavedCities();
@@ -48,3 +60,7 @@ initializeCitySearch((city) => {
 
 // Display previously saved cities
 renderSavedCities(orbitMap);
+
+// Update the ISS position every five seconds.
+updateISSPosition();
+setInterval(updateISSPosition, 5000);
