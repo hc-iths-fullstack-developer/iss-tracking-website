@@ -536,6 +536,10 @@ html {
   &.icon-velocity {
     mask-image: url('/images/velocity-icon.svg');
   }
+
+  &.icon-location {
+    mask-image: url('/images/no-location-icon.svg');
+  }
 }
 
 // Chart
