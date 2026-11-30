@@ -117,6 +117,9 @@ const createISSCharts = (history) => {
   // Stop if no historical data is available
   if (!history || history.length === 0) return;
 
+  // Destroy existing charts before creating new ones
+  destroyISSCharts();
+
   // Create altitude chart
   charts.push(
     createHistoryChart(
@@ -192,9 +195,7 @@ const updateISSCharts = (position) => {
 
     // Keep only data points within the 10-minute window
     const oldestTimestamp = timestamp - HISTORY_WINDOW * 1000;
-    dataset.data = dataset.data.filter(
-      (point) => point.x >= oldestTimestamp,
-    );
+    dataset.data = dataset.data.filter((point) => point.x >= oldestTimestamp);
 
     // Update chart time window
     chart.options.scales.x.min = oldestTimestamp;

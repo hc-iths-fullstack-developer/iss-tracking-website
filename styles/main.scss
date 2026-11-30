@@ -1263,8 +1263,14 @@ html {
 }
 
 .maplibregl-ctrl-attrib-button {
+  background-image: unset !important;
+  border-color: var(--color-card-border);
+  border-style: solid;
+  border-width: var(--border-width-base);
   height: calc(var(--input-height) - var(--border-width-base) * 2) !important;
   width: calc(var(--input-height) - var(--border-width-base) * 2) !important;
+  transition:
+    var(--hover-background-color-effect), var(--hover-border-color-effect);
 
   &::before {
     font-size: var(--font-size-xs) !important;
@@ -1272,6 +1278,19 @@ html {
     line-height: var(--font-size-xs) !important;
     margin: 16px !important;
     width: 12px !important;
+  }
+
+  &:focus {
+    box-shadow: unset !important;
+  }
+
+  &:focus-visible {
+    @include keyboard-focus;
+  }
+
+  &:hover {
+    background-color: var(--color-card-hover) !important;
+    border-color: var(--color-accent) !important;
   }
 }
 
@@ -1282,6 +1301,13 @@ html {
   line-height: calc(
     var(--input-height) - var(--border-width-base) * 2
   ) !important;
+}
+
+@media screen {
+  .maplibregl-ctrl-attrib-button {
+    background-image: unset !important;
+    background-color: var(--color-card-bg) !important;
+  }
 }
 
 @media screen {
@@ -1307,13 +1333,14 @@ html {
 @media screen {
   .maplibregl-ctrl-attrib.maplibregl-compact-show {
     padding: 0 var(--input-height) 0 var(--spacing-base) !important;
-  }
-}
 
-@media screen {
-  .maplibregl-ctrl-attrib.maplibregl-compact-show
     .maplibregl-ctrl-attrib-inner {
-    display: flex !important;
+      display: flex !important;
+    }
+
+    &:hover {
+      border-color: var(--color-card-border) !important;
+    }
   }
 }
 
