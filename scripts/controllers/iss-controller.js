@@ -4,6 +4,7 @@ import { getISSData } from '../api-client.js';
 import { removeISSMarker, updateISSMarker } from './map-controller.js';
 import {
   resetDashboard,
+  toggleCharts,
   toggleChartLoaders,
   toggleLoaders,
   toggleTelemetry,
@@ -16,7 +17,11 @@ import {
 import { toggleUpdateButton } from './update-controller.js';
 import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
 import { getISSHistory } from './history-controller.js';
-import { createISSCharts, updateISSCharts } from './chart-controller.js';
+import {
+  createISSCharts,
+  destroyISSCharts,
+  updateISSCharts,
+} from './chart-controller.js';
 
 // Shared variables
 let connected = false;
@@ -56,6 +61,7 @@ const loadISSHistory = async (session) => {
     if (!history) return;
     // Create historical charts
     createISSCharts(history);
+    toggleCharts(true);
     toggleChartLoaders(false);
     // Add the latest live position if it arrived while history was loading
     if (latestISSPosition) {
@@ -191,12 +197,15 @@ const toggleConnection = () => {
     nextUpdateTime = null;
     // Remove map marker
     removeISSMarker();
+    // Clear chart canvases
+    destroyISSCharts();
     // Show placeholders and hide data elements
     toggleTelemetry(false);
     toggleStatusElements(false);
     // Hide loaders
     toggleLoaders(false);
     toggleChartLoaders(false);
+    toggleCharts(false);
     // Show disconnected status
     updateConnectionStatus('disconnected');
     resetDashboard();

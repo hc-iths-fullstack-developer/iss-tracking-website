@@ -22,6 +22,8 @@ const setIntervalFieldElement = document.querySelector('#set-interval-field');
 const altitudePlaceholderElement = document.querySelector(
   '#iss-altitude-placeholder',
 );
+const chartPlaceholderElements =
+  document.querySelectorAll('.chart-placeholder');
 const latitudePlaceholderElement = document.querySelector(
   '#iss-latitude-placeholder',
 );
@@ -37,13 +39,12 @@ const lastUpdatePlaceholderElement = document.querySelector(
 const nextUpdatePlaceholderElement = document.querySelector(
   '#next-update-placeholder',
 );
+
 // Loaders
 const chartLoaders = document.querySelectorAll('.loader-chart');
 const lastUpdateLoaderElement = document.querySelector('#last-update-loader');
 const nextUpdateLoaderElement = document.querySelector('#next-update-loader');
-
 const mapLoaderElement = document.querySelector('#map-loader');
-
 const telemetryLoaders = document.querySelectorAll('.loader-telemetry');
 
 // Shared visibility state
@@ -52,6 +53,7 @@ let telemetryVisible = false;
 let statusElementsVisible = false;
 let intervalEditing = false;
 let chartLoadersVisible = false;
+let chartsVisible = false;
 
 // Toggles between placeholders and data
 const updateTelemetryVisibility = () => {
@@ -92,6 +94,17 @@ const updateStatusVisibility = () => {
   );
 };
 
+// Toggle between chart placeholders and charts
+// Toggle between chart placeholders and charts
+const updateChartVisibility = () => {
+  chartPlaceholderElements.forEach((element) => {
+    element.classList.toggle(
+      'hidden',
+      chartsVisible || chartLoadersVisible || loadersVisible,
+    );
+  });
+};
+
 // Change dashboard visibility
 const updateDashboardVisibility = () => {
   // Show/hide loaders
@@ -111,6 +124,8 @@ const updateDashboardVisibility = () => {
   updateTelemetryVisibility();
   // Toggle Status
   updateStatusVisibility();
+  // Toggle Chart visibility
+  updateChartVisibility();
   // Toggle Interval input if editing
   setIntervalFieldElement.classList.toggle('hidden', !intervalEditing);
 };
@@ -124,6 +139,12 @@ const toggleLoaders = (visible) => {
 // Show or hide chart loaders
 const toggleChartLoaders = (visible) => {
   chartLoadersVisible = visible;
+  updateDashboardVisibility();
+};
+
+// Show or hide historical charts
+const toggleCharts = (visible) => {
+  chartsVisible = visible;
   updateDashboardVisibility();
 };
 
@@ -216,6 +237,7 @@ const updateLastUpdate = () => {
 
 export {
   resetDashboard,
+  toggleCharts,
   toggleChartLoaders,
   toggleIntervalEditing,
   toggleLoaders,

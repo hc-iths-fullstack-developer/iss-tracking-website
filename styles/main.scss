@@ -127,6 +127,7 @@ $p5-letter-space-6: -0.0243em;
   --color-card-border: #2e3338;
   --color-card-hover: #2c2c2c;
 
+  --color-chart-bg: #2e33383b;
   --color-chart-border: #2e333888;
 
   --color-footer-bg: #1b1e2286;
@@ -446,10 +447,10 @@ html {
 
 .card {
   background-color: var(--color-card-bg);
-  border-radius: var(--border-radius-sm);
   border-color: var(--color-card-border);
-  border-width: var(--border-width-base);
+  border-radius: var(--border-radius-sm);
   border-style: solid;
+  border-width: var(--border-width-base);
   display: flex;
   flex-basis: 0;
   flex-direction: column;
@@ -536,7 +537,15 @@ html {
 // Chart
 
 .card-chart {
+  align-items: center;
+  background-color: var(--color-chart-bg);
+  border-color: var(--color-chart-border);
+  border-style: solid;
+  border-width: var(--border-width-base);
+  display: flex;
+  flex-direction: column;
   height: 150px;
+  justify-content: center;
   position: relative;
   width: 100%;
 
@@ -799,6 +808,7 @@ html {
 
 .panel-group {
   display: flex;
+  flex-direction: column;
   gap: var(--spacing-base);
 
   &.group-horizontal {
@@ -921,6 +931,13 @@ html {
   &.icon-iss {
     mask-image: url('/images/iss-logo.svg');
   }
+}
+
+.chart-placeholder {
+  color: var(--color-text-subtle);
+  font-family: 'Saira Condensed', sans-serif;
+  font-size: var(--font-size-base);
+  position: absolute;
 }
 
 .video {

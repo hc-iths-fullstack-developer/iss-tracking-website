@@ -117,13 +117,6 @@ const createISSCharts = (history) => {
   // Stop if no historical data is available
   if (!history || history.length === 0) return;
 
-  // Destroys each Chart.js instance and releases its canvas on reconnect
-  // As Chart.js needs a clear canvas before creating a chart
-  charts.forEach((chart) => chart.destroy());
-
-  // Empties the array to store new chart instances
-  charts = [];
-
   // Create altitude chart
   charts.push(
     createHistoryChart(
@@ -212,5 +205,14 @@ const updateISSCharts = (position) => {
   });
 };
 
+// Destroy all ISS charts
+const destroyISSCharts = () => {
+  // Destroys each Chart.js instance and releases its canvas on reconnect
+  // As Chart.js needs a clear canvas before creating a chart
+  charts.forEach((chart) => chart.destroy());
 
-export { createISSCharts, updateISSCharts };
+  // Empties the array to store new chart instances
+  charts = [];
+};
+
+export { createISSCharts, destroyISSCharts, updateISSCharts };
