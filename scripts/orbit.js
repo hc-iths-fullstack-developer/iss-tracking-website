@@ -19,6 +19,7 @@ const initializeCities = async () => {
   console.log('Available Avancera cities:', cities);
 };
 
+// Initialize Management of cities
 initializeCities();
 
 // Initialize city search
@@ -26,3 +27,6 @@ initializeCitySearch((city) => {
   addSavedCity(city);
   renderSavedCities();
 });
+
+// Display previously saved cities
+renderSavedCities();

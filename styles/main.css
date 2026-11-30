@@ -423,6 +423,19 @@ html {
   width: 100%;
 }
 
+.city-list {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-base);
+  width: 100%;
+}
+
+.city-list .city-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
+}
+
 .footer-list {
   color: var(--color-text-subtle);
   list-style: square inside;
@@ -464,6 +477,12 @@ html {
   border: solid var(--border-width-base) var(--color-panel-border);
   padding: var(--spacing-base);
   width: 100%;
+}
+
+.city-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
 }
 
 .container {
@@ -569,6 +588,12 @@ html {
   .card-group {
     grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
   }
+}
+
+.card-group-observation-locations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
 }
 
 .card-group-position-telemetry {
@@ -864,19 +889,39 @@ html {
 }
 
 .button .button-icon.icon-connect {
-  mask-image: url("/images/connect-icon.svg");
+  mask-image: url("../images/connect-icon.svg");
 }
 
 .button .button-icon.icon-disconnect {
-  mask-image: url("/images/disconnect-icon.svg");
+  mask-image: url("../images/disconnect-icon.svg");
+}
+
+.button .button-icon.icon-favourite {
+  mask-image: url("../images/favourite-icon.svg");
 }
 
 .button .button-icon.icon-interval {
-  mask-image: url("/images/interval-icon.svg");
+  mask-image: url("../images/interval-icon.svg");
+}
+
+.button .button-icon.icon-location {
+  mask-image: url("../images/location-icon.svg");
+}
+
+.button .button-icon.icon-no-location {
+  mask-image: url("../images/no-location-icon.svg");
+}
+
+.button .button-icon.icon-remove {
+  mask-image: url("../images/remove-icon.svg");
+}
+
+.button .button-icon.icon-unfavourite {
+  mask-image: url("../images/unfavourite-icon.svg");
 }
 
 .button .button-icon.icon-update {
-  mask-image: url("/images/update-icon.svg");
+  mask-image: url("../images/update-icon.svg");
 }
 
 .button:disabled {

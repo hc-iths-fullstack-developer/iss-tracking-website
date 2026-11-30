@@ -559,6 +559,18 @@ html {
 }
 
 // List
+.city-list {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-base);
+  width: 100%;
+
+  .city-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+  }
+}
 
 .footer-list {
   color: var(--color-text-subtle);
@@ -607,6 +619,12 @@ html {
 }
 
 // Containers
+
+.city-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
+}
 
 .container {
   align-items: stretch;
@@ -701,6 +719,12 @@ html {
   @media (width >= $breakpoint-sm) {
     grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
   }
+}
+
+.card-group-observation-locations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
 }
 
 .card-group-position-telemetry {
@@ -995,19 +1019,39 @@ html {
     width: var(--font-size-xs);
 
     &.icon-connect {
-      mask-image: url('/images/connect-icon.svg');
+      mask-image: url('../images/connect-icon.svg');
     }
 
     &.icon-disconnect {
-      mask-image: url('/images/disconnect-icon.svg');
+      mask-image: url('../images/disconnect-icon.svg');
+    }
+
+    &.icon-favourite {
+      mask-image: url('../images/favourite-icon.svg');
     }
 
     &.icon-interval {
-      mask-image: url('/images/interval-icon.svg');
+      mask-image: url('../images/interval-icon.svg');
+    }
+
+    &.icon-location {
+      mask-image: url('../images/location-icon.svg');
+    }
+
+    &.icon-no-location {
+      mask-image: url('../images/no-location-icon.svg');
+    }
+
+    &.icon-remove {
+      mask-image: url('../images/remove-icon.svg');
+    }
+
+    &.icon-unfavourite {
+      mask-image: url('../images/unfavourite-icon.svg');
     }
 
     &.icon-update {
-      mask-image: url('/images/update-icon.svg');
+      mask-image: url('../images/update-icon.svg');
     }
   }
 

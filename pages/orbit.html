@@ -45,7 +45,7 @@
     <!-- SEO -->
     <title>ISS Tracking Dashboard</title>
     <meta
-      content="Track the International Space Station in real time. Explore its current position, orbital data, and mission information from your own ISS Mission Control dashboard."
+      content="Explore the ISS in real time, track its orbit, and discover observation locations around the world."
       name="description"
     >
   </head>
@@ -102,9 +102,9 @@
             <span class="emphasis">ISS</span> Orbital Explorer
           </h1>
           <p class="paragraph">
-            Live tracking and orbital data from the International Space Station.
+            Explore the ISS in real time, track its orbit, and discover
+            observation locations around the world.
           </p>
-
           <div class="panel-group">
             <!-- Pass predictions go here -->
             <section
@@ -146,7 +146,7 @@
               >
                 Observation Locations
               </h2>
-              <div class="card-group">
+              <div class="card-group-observation-locations">
                 <!-- City search -->
                 <article class="card">
                   <div class="card-header">
@@ -168,6 +168,7 @@
                     <ul
                       id="saved-cities-list"
                       aria-live="polite"
+                      class="city-list"
                     ></ul>
                   </div>
                 </article>
@@ -267,6 +268,21 @@
                   <li class="footer-list-item">
                     <p class="paragraph paragraph-footer">
                       status by Adrien Coquet
+                    </p>
+                  </li>
+                  <li class="footer-list-item">
+                    <p class="paragraph paragraph-footer">
+                      heart by Styfico
+                    </p>
+                  </li>
+                  <li class="footer-list-item">
+                    <p class="paragraph paragraph-footer">
+                      location by Styfico
+                    </p>
+                  </li>
+                  <li class="footer-list-item">
+                    <p class="paragraph paragraph-footer">
+                      remove by Gregor Cresnar
                     </p>
                   </li>
                 </ul>

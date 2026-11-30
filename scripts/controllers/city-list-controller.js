@@ -1,5 +1,10 @@
 // This module is responsible for displaying saved cities
-import { getSavedCities } from './cities-controller.js';
+import {
+  getSavedCities,
+  removeSavedCity,
+  toggleFavouriteCity,
+  toggleCityOnMap,
+} from './cities-controller.js';
 
 // Get the saved cities list element
 const savedCitiesList = document.getElementById('saved-cities-list');
@@ -10,10 +15,70 @@ const renderSavedCities = () => {
     return;
   }
   const savedCities = getSavedCities();
-  savedCitiesList.innerHTML = '';
+  savedCitiesList.replaceChildren();
   savedCities.forEach((city) => {
     const cityItem = document.createElement('li');
-    cityItem.textContent = city.name;
+    cityItem.classList.add('city-item');
+    // City name
+    const cityName = document.createElement('span');
+    cityName.textContent = city.name;
+    cityName.classList.add('paragraph');
+    // Button Wrapper
+    const cityActions = document.createElement('div');
+    cityActions.classList.add('city-actions');
+    // Favourite button
+    const favouriteButton = document.createElement('button');
+    const favouriteButtonIcon = document.createElement('span');
+    const favouriteButtonText = document.createElement('span');
+    const favouriteIconClass = city.isFavourite
+      ? ['button-icon', 'icon-favourite']
+      : ['button-icon', 'icon-unfavourite'];
+    favouriteButtonIcon.classList.add(...favouriteIconClass);
+    favouriteButtonText.textContent = city.isFavourite
+      ? 'Add Favourite'
+      : 'Remove Favourite';
+    favouriteButtonText.classList.add('button-text');
+    favouriteButton.classList.add('button');
+    favouriteButton.appendChild(favouriteButtonIcon);
+    favouriteButton.appendChild(favouriteButtonText);
+    favouriteButton.addEventListener('click', () => {
+      toggleFavouriteCity(city.id);
+      renderSavedCities();
+    });
+    // Map visibility button
+    const mapButton = document.createElement('button');
+    const mapButtonIcon = document.createElement('span');
+    const mapButtonText = document.createElement('span');
+    const locationIconClass = city.isOnMap
+      ? ['button-icon', 'icon-no-location']
+      : ['button-icon', 'icon-location'];
+    mapButtonIcon.classList.add(...locationIconClass);
+    mapButtonText.textContent = city.isOnMap ? 'Hide on map' : 'Show on map';
+    mapButtonText.classList.add('button-text');
+    mapButton.classList.add('button');
+    mapButton.appendChild(mapButtonIcon);
+    mapButton.appendChild(mapButtonText);
+    mapButton.addEventListener('click', () => {
+      toggleCityOnMap(city.id);
+      renderSavedCities();
+    });
+    // Remove button
+    const removeButton = document.createElement('button');
+    const removeButtonIcon = document.createElement('span');
+    const removeButtonText = document.createElement('span');
+    removeButtonIcon.classList.add('button-icon', 'icon-remove');
+    removeButtonText.classList.add('button-text');
+    removeButtonText.textContent = 'Remove';
+    removeButton.classList.add('button');
+    removeButton.appendChild(removeButtonIcon);
+    removeButton.appendChild(removeButtonText);
+    removeButton.addEventListener('click', () => {
+      removeSavedCity(city.id);
+      renderSavedCities();
+    });
+    // Add elements to the city list item.
+    cityActions.append(favouriteButton, mapButton, removeButton);
+    cityItem.append(cityName, cityActions);
     savedCitiesList.appendChild(cityItem);
   });
 };
