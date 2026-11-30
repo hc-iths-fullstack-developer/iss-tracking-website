@@ -3,7 +3,7 @@
 // Add or remove a city from saved cities
 // Show or hide a saved city on the map
 // Set or unset a city as a favourite
-import { getStorageItem, setStorageItem } from '../storage-manager.js';
+import { getStorageItem, setStorageItem } from '../helpers/storage-manager.js';
 
 // Local storage key for saved cities
 const CITIES_STORAGE_KEY = 'savedCities';
