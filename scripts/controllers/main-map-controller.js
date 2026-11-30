@@ -61,7 +61,7 @@ const removeISSMarker = () => {
 // 5. Create the map
 const initializeISSMap = () => {
   // Get the container DOM element for the map
-  const mapContainer = document.getElementById('iss-map');
+  const mapContainer = document.getElementById('globe-map');
 
   // On failure:
   // If no element exists exit the function

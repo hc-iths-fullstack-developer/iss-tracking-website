@@ -1,6 +1,6 @@
 // This module manages the control modules centrally
 // It initializes and connects other modules together
-import { initializeISSMap } from './controllers/map-controller.js';
+import { initializeISSMap } from './controllers/main-map-controller.js';
 import {
   initializeISSController,
   updateISSInterval,

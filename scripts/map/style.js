@@ -19,7 +19,7 @@ const daylightTiles = (kind, date) => [
   `daylight://${kind}/{z}/{x}/{y}?time=${date.getTime()}`,
 ];
 
-const mapStyle = (date, center) => {
+const mapStyle = (date, center, projection = 'globe') => {
   const sun = subsolarPoint(date);
   const sources = {
     // Mapterhorn: open elevation tiles, 30 m worldwide and down to 1 m where countries publish lidar.
@@ -71,7 +71,7 @@ const mapStyle = (date, center) => {
   return {
     version: 8,
     projection: {
-      type: 'globe',
+      type: projection,
     },
     sources,
     terrain: {
