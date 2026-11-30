@@ -259,8 +259,7 @@ html {
   font-weight: var(--font-weight-heading);
   letter-spacing: var(--letter-space-lg);
   line-height: var(--line-height-lg);
-  margin-bottom: var(--spacing-base);
-  margin-top: var(--spacing-sm);
+  margin-block: 0;
   text-transform: uppercase;
   z-index: var(--earth-index);
 }

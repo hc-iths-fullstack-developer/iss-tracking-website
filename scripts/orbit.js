@@ -18,18 +18,15 @@ const orbitMap = initializeOrbitMap();
 // Retrieve and update the ISS position.
 const updateISSPosition = async () => {
   const issData = await getISSData();
-
   if (!issData) {
     return;
   }
-
   updateISSMarker(orbitMap, issData.latitude, issData.longitude);
 };
 
 // MapLibre needs to finish loading its style
 orbitMap.on('load', () => {
   const savedCities = getSavedCities();
-
   savedCities.forEach((city) => {
     if (city.isOnMap) {
       addCityMarker(orbitMap, city);
@@ -40,11 +37,9 @@ orbitMap.on('load', () => {
 // Retrieve cities from Avancera to use as initial suggestions
 const initializeCities = async () => {
   const cities = await getAvanceraCitiesData();
-
   if (!cities) {
     return;
   }
-
   console.log('Available Avancera cities:', cities);
 };
 
