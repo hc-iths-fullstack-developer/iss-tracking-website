@@ -74,6 +74,7 @@
   --card-min-width: 25rem;
   --card-max-width: max-content;
   --card-preview-text-min-height: 6rem;
+  --chart-height: 9.375rem;
   --footer-min-height: 12.5rem;
   --footer-width: 100%;
   --footer-section-max-width: 20rem;
@@ -410,7 +411,7 @@ html {
   border-width: var(--border-width-base);
   display: flex;
   flex-direction: column;
-  height: 150px;
+  height: var(--chart-height);
   justify-content: center;
   position: relative;
   width: 100%;
