@@ -65,30 +65,43 @@ const getAvanceraCitiesData = async () => {
   }
 };
 
-const OVERPASS_API_URL = 'https://overpass-api.de/api/interpreter';
-// Retrieve Swedish cities from OpenStreetMap.
-const getCitiesData = async () => {
-  const query = `
-    [out:json][timeout:25];
-    area["ISO3166-1"="SE"][admin_level=2]->.sweden;
-    node["place"="city"](area.sweden);
-    out center;
-  `;
-  // On success:
-  // Return data (as an object)
+const PHOTON_API_URL = 'https://photon.komoot.io/api/';
+// Search for Swedish cities using Photon.
+const getCitiesData = async (cityName) => {
+  // Ignore empty searches.
+  if (!cityName.trim()) {
+    return [];
+  }
   try {
-    const response = await axios.post(
-      OVERPASS_API_URL,
-      new URLSearchParams({ data: query }),
+    const response = await axios.get(
+      PHOTON_API_URL,
+      {
+        params: {
+          q: cityName.trim(),
+          countrycode: 'SE',
+          layer: 'city',
+          limit: 5,
+        },
+      },
     );
-    return response.data.elements;
-    // On failure:
-    // Log the error in console
+    // Convert Photon saved city object
+    const cities = response.data.features.map((feature) => {
+      const properties = feature.properties;
+      const coordinates = feature.geometry.coordinates;
+      return {
+        id: `${properties.osm_type}/${properties.osm_id}`,
+        name: properties.name,
+        latitude: coordinates[1],
+        longitude: coordinates[0],
+      };
+    });
+    return cities;
   } catch (error) {
-    console.error('Could not retrieve Overpass cities data:', error);
+    console.error('Could not retrieve city search results:', error);
     return null;
   }
 };
+
 
 export {
   getAvanceraCitiesData,
