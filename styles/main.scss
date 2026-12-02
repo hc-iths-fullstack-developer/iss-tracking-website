@@ -1261,7 +1261,7 @@ html {
     }
   }
 
-  .maplibregl-compact {
+  &.maplibregl-compact {
     @media screen {
       border-color: var(--color-card-border) !important;
       border-style: solid !important;
@@ -1281,7 +1281,7 @@ html {
     }
   }
 
-  .maplibregl-compact-show {
+  &.maplibregl-compact-show {
     @media screen {
       padding: 0 var(--input-height) 0 var(--spacing-base) !important;
 
