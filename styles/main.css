@@ -1083,6 +1083,40 @@ html {
   content: " ↗";
 }
 
+@media screen {
+  .maplibregl-ctrl-attrib .maplibregl-compact {
+    border-color: var(--color-card-border) !important;
+    border-style: solid !important;
+    border-width: var(--border-width-base) !important;
+    min-height: var(--input-height) !important;
+    transition: var(--hover-background-color-effect), var(--hover-border-color-effect);
+    padding: 0 calc(var(--input-height) - var(--border-width-base) * 2) 0 0 !important;
+  }
+
+  .maplibregl-ctrl-attrib .maplibregl-compact:focus-visible {
+    outline: var(--border-width-sm) solid var(--color-focus, var(--color-accent));
+    border-radius: var(--border-radius-sm);
+  }
+
+  .maplibregl-ctrl-attrib .maplibregl-compact:hover {
+    border-color: var(--color-accent) !important;
+  }
+}
+
+@media screen {
+  .maplibregl-ctrl-attrib .maplibregl-compact-show {
+    padding: 0 var(--input-height) 0 var(--spacing-base) !important;
+  }
+
+  .maplibregl-ctrl-attrib .maplibregl-compact-show:hover {
+    border-color: var(--color-card-border) !important;
+  }
+
+  .maplibregl-ctrl-attrib .maplibregl-compact-show .maplibregl-ctrl-attrib-inner {
+    display: flex !important;
+  }
+}
+
 .maplibregl-ctrl-attrib-button {
   background-image: unset !important;
   border-color: var(--color-card-border);
@@ -1115,13 +1149,6 @@ html {
   border-color: var(--color-accent) !important;
 }
 
-.maplibregl-ctrl-attrib-inner {
-  color: var(--color-text-subtle);
-  gap: 8px;
-  flex-wrap: wrap;
-  line-height: calc(var(--input-height) - var(--border-width-base) * 2) !important;
-}
-
 @media screen {
   .maplibregl-ctrl-attrib-button {
     background-image: unset !important;
@@ -1129,38 +1156,11 @@ html {
   }
 }
 
-@media screen {
-  .maplibregl-ctrl-attrib.maplibregl-compact {
-    border-color: var(--color-card-border) !important;
-    border-style: solid !important;
-    border-width: var(--border-width-base) !important;
-    min-height: var(--input-height) !important;
-    transition: var(--hover-background-color-effect), var(--hover-border-color-effect);
-    padding: 0 calc(var(--input-height) - var(--border-width-base) * 2) 0 0 !important;
-  }
-
-  .maplibregl-ctrl-attrib.maplibregl-compact:focus-visible {
-    outline: var(--border-width-sm) solid var(--color-focus, var(--color-accent));
-    border-radius: var(--border-radius-sm);
-  }
-
-  .maplibregl-ctrl-attrib.maplibregl-compact:hover {
-    border-color: var(--color-accent) !important;
-  }
-}
-
-@media screen {
-  .maplibregl-ctrl-attrib.maplibregl-compact-show {
-    padding: 0 var(--input-height) 0 var(--spacing-base) !important;
-  }
-
-  .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner {
-    display: flex !important;
-  }
-
-  .maplibregl-ctrl-attrib.maplibregl-compact-show:hover {
-    border-color: var(--color-card-border) !important;
-  }
+.maplibregl-ctrl-attrib-inner {
+  color: var(--color-text-subtle);
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: calc(var(--input-height) - var(--border-width-base) * 2) !important;
 }
 
 .maplibregl-ctrl button svg {
@@ -1206,9 +1206,30 @@ html {
   cursor: pointer;
 }
 
+@media screen and (min-width: 640px) {
+  .maplibregl-ctrl-geocoder {
+    line-height: var(--line-height-base) !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+.maplibregl-ctrl-geocoder--input {
+  color: var(--color-text) !important;
+  height: 46px !important;
+  padding: 6px 38px !important;
+}
+
 .maplibregl-ctrl-geocoder--input:focus {
   outline: var(--border-width-sm) solid var(--color-focus, var(--color-accent)) !important;
   border-radius: var(--border-radius-sm) !important;
+}
+
+@media screen and (min-width: 640px) {
+  .maplibregl-ctrl-geocoder--input {
+    height: 46px !important;
+    padding: 6px 38px !important;
+  }
 }
 
 .maplibregl-ctrl-geocoder--button {
@@ -1231,24 +1252,9 @@ html {
 }
 
 @media screen and (min-width: 640px) {
-  .maplibregl-ctrl-geocoder {
-    line-height: var(--line-height-base) !important;
-    max-width: 100% !important;
-    width: 100% !important;
-  }
-}
-
-@media screen and (min-width: 640px) {
-  .maplibregl-ctrl-geocoder--input {
-    color: var(--color-text) !important;
-    height: 46px !important;
-    padding: 6px 38px !important;
-  }
-}
-
-@media screen and (min-width: 640px) {
   .maplibregl-ctrl-geocoder--icon {
     top: 14px !important;
   }
 }
+
 /* stylelint-enable selector-class-pattern */

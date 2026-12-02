@@ -1260,6 +1260,40 @@ html {
       }
     }
   }
+
+  .maplibregl-compact {
+    @media screen {
+      border-color: var(--color-card-border) !important;
+      border-style: solid !important;
+      border-width: var(--border-width-base) !important;
+      min-height: var(--input-height) !important;
+      transition:
+        var(--hover-background-color-effect), var(--hover-border-color-effect);
+      padding: 0 calc(var(--input-height) - var(--border-width-base) * 2) 0 0 !important;
+
+      &:focus-visible {
+        @include keyboard-focus;
+      }
+
+      &:hover {
+        border-color: var(--color-accent) !important;
+      }
+    }
+  }
+
+  .maplibregl-compact-show {
+    @media screen {
+      padding: 0 var(--input-height) 0 var(--spacing-base) !important;
+
+      &:hover {
+        border-color: var(--color-card-border) !important;
+      }
+
+      .maplibregl-ctrl-attrib-inner {
+        display: flex !important;
+      }
+    }
+  }
 }
 
 .maplibregl-ctrl-attrib-button {
@@ -1292,6 +1326,11 @@ html {
     background-color: var(--color-card-hover) !important;
     border-color: var(--color-accent) !important;
   }
+
+  @media screen {
+    background-image: unset !important;
+    background-color: var(--color-card-bg) !important;
+  }
 }
 
 .maplibregl-ctrl-attrib-inner {
@@ -1301,47 +1340,6 @@ html {
   line-height: calc(
     var(--input-height) - var(--border-width-base) * 2
   ) !important;
-}
-
-@media screen {
-  .maplibregl-ctrl-attrib-button {
-    background-image: unset !important;
-    background-color: var(--color-card-bg) !important;
-  }
-}
-
-@media screen {
-  .maplibregl-ctrl-attrib.maplibregl-compact {
-    border-color: var(--color-card-border) !important;
-    border-style: solid !important;
-    border-width: var(--border-width-base) !important;
-    min-height: var(--input-height) !important;
-    transition:
-      var(--hover-background-color-effect), var(--hover-border-color-effect);
-    padding: 0 calc(var(--input-height) - var(--border-width-base) * 2) 0 0 !important;
-
-    &:focus-visible {
-      @include keyboard-focus;
-    }
-
-    &:hover {
-      border-color: var(--color-accent) !important;
-    }
-  }
-}
-
-@media screen {
-  .maplibregl-ctrl-attrib.maplibregl-compact-show {
-    padding: 0 var(--input-height) 0 var(--spacing-base) !important;
-
-    .maplibregl-ctrl-attrib-inner {
-      display: flex !important;
-    }
-
-    &:hover {
-      border-color: var(--color-card-border) !important;
-    }
-  }
 }
 
 // Search Section
@@ -1392,13 +1390,28 @@ html {
       }
     }
   }
+
+  @media screen and (min-width: 640px) {
+    line-height: var(--line-height-base) !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
 }
 
 .maplibregl-ctrl-geocoder--input {
+  color: var(--color-text) !important;
+  height: 46px !important;
+  padding: 6px 38px !important;
+
   &:focus {
     outline: var(--border-width-sm) solid
       var(--color-focus, var(--color-accent)) !important;
     border-radius: var(--border-radius-sm) !important;
+  }
+
+  @media screen and (min-width: 640px) {
+    height: 46px !important;
+    padding: 6px 38px !important;
   }
 }
 
@@ -1410,6 +1423,7 @@ html {
   border-width: var(--border-width-base) !important;
   transition:
     var(--hover-background-color-effect), var(--hover-border-color-effect) !important;
+
   &:focus-visible {
     @include keyboard-focus;
   }
@@ -1420,25 +1434,10 @@ html {
   }
 }
 
-@media screen and (min-width: 640px) {
-  .maplibregl-ctrl-geocoder {
-    line-height: var(--line-height-base) !important;
-    max-width: 100% !important;
-    width: 100% !important;
-  }
-}
-
-@media screen and (min-width: 640px) {
-  .maplibregl-ctrl-geocoder--input {
-    color: var(--color-text) !important;
-    height: 46px !important;
-    padding: 6px 38px !important;
-  }
-}
-
-@media screen and (min-width: 640px) {
-  .maplibregl-ctrl-geocoder--icon {
+.maplibregl-ctrl-geocoder--icon {
+  @media screen and (min-width: 640px) {
     top: 14px !important;
   }
 }
+
 /* stylelint-enable selector-class-pattern */
