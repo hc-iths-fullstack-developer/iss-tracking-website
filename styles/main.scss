@@ -129,8 +129,8 @@ $p5-letter-space-6: -0.0243em;
 
   --color-button-bg: #1a262a;
   --color-button-bg-hover: #18363a;
-  --color-button-border: #154F55;
-  --color-button-border-hover: #154F55;
+  --color-button-border: #154f55;
+  --color-button-border-hover: #154f55;
   --color-button-text: #00f7ff;
   --color-button-text-hover: #00f7ff;
 
@@ -306,8 +306,8 @@ html {
   font-size: var(--font-size-base);
   font-style: normal;
   font-weight: var(--font-weight-text);
-  letter-spacing: var(--letter-space-2xs);
-  line-height: var(--line-height-sm);
+  letter-spacing: var(--letter-space-base);
+  line-height: var(--line-height-base);
   margin: 0;
   text-transform: uppercase;
 }
@@ -342,10 +342,10 @@ html {
 .footer-title {
   color: var(--color-text-subtle);
   font-family: 'Saira Condensed', sans-serif;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   font-style: normal;
   font-weight: var(--font-weight-text);
-  letter-spacing: var(--letter-space-2xs);
+  letter-spacing: var(--letter-space-base);
   line-height: var(--line-height-sm);
   margin-bottom: var(--spacing-base);
   text-transform: uppercase;
@@ -358,10 +358,13 @@ html {
   font-style: normal;
   font-weight: var(--font-weight-text);
   letter-spacing: var(--letter-space-sm);
-  line-height: var(--line-height-md);
+  line-height: var(--line-height-sm);
 
   &.label-small {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-space-xs);
+    line-height: var(--line-height-xs);
+    text-transform: uppercase;
   }
 }
 
@@ -792,7 +795,7 @@ html {
       font-size: var(--font-size-base);
       height: 100%;
       isolation: isolate;
-      letter-spacing: var(--letter-space-2xs);
+      letter-spacing: var(--letter-space-base);
       line-height: calc(var(--header-height) - var(--spacing-base) * 2);
       padding: var(--spacing-base);
       position: relative;
@@ -1025,7 +1028,7 @@ html {
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-button);
     flex-shrink: 0;
-    letter-spacing: var(--letter-space-2xs);
+    letter-spacing: var(--letter-space-base);
     transition: var(--hover-color-effect);
     text-align: center;
     text-decoration: none;
@@ -1471,5 +1474,13 @@ html {
 
 .maplibregl-ctrl-geocoder--result-title {
   font-weight: var(--font-weight-button) !important;
+}
+
+.maplibregl-ctrl-geocoder--result-icon {
+  min-width: 12px !important;
+  min-height: 12px !important;
+  max-width: 12px !important;
+  max-height: 12px !important;
+  padding-right: 12px !important;
 }
 /* stylelint-enable selector-class-pattern */
