@@ -18,13 +18,22 @@ const renderSavedCities = (map) => {
   const savedCities = getSavedCities();
   savedCitiesList.replaceChildren();
   savedCities.forEach((city) => {
+    // ----- CITY -----
+    const cityWrapper = document.createElement('div');
+    cityWrapper.classList.add('field-wrapper', 'vertical', 'right-aligned');
+    // City
     const cityItem = document.createElement('li');
     cityItem.classList.add('city-item');
     // City name
     const cityName = document.createElement('span');
     cityName.textContent = city.name;
-    cityName.classList.add('paragraph');
-    // Button Wrapper
+    cityName.classList.add('status-text');
+    // City Country
+    const cityCountry = document.createElement('span');
+    cityCountry.textContent = city.country;
+    cityCountry.classList.add('label-text', 'label-small');
+    // ----- ACTIONS -----
+    // Actions Wrapper
     const cityActions = document.createElement('div');
     cityActions.classList.add('city-actions');
     // Favourite button
@@ -85,7 +94,8 @@ const renderSavedCities = (map) => {
     });
     // Add elements to the city list item.
     cityActions.append(favouriteButton, mapButton, removeButton);
-    cityItem.append(cityName, cityActions);
+    cityWrapper.append(cityCountry, cityName);
+    cityItem.append(cityWrapper, cityActions);
     savedCitiesList.appendChild(cityItem);
   });
 };

@@ -6,7 +6,7 @@ import '@maplibre/maplibre-gl-geocoder/dist/maplibre-gl-geocoder.css';
 // Photon API URL
 const PHOTON_API_URL = 'https://photon.komoot.io/api/';
 
-// Search for Swedish cities using Photon.
+// Search for cities using Photon
 const photon = {
   forwardGeocode: async ({ query, limit = 5 }) => {
     try {
@@ -50,7 +50,7 @@ const photon = {
   },
 };
 
-// Initialize the city search control.
+// Initialize the city search control
 const initializeCitySearch = (onCitySelect) => {
   const searchContainer = document.getElementById('city-search');
   if (!searchContainer) {
@@ -66,20 +66,22 @@ const initializeCitySearch = (onCitySelect) => {
     enableEventLogging: false,
     limit: 5,
   });
-  // Handle selected search results.
+  // Handle selected search results
   geocoder.on('result', ({ result }) => {
     const properties = result.properties;
     const coordinates = result.geometry.coordinates;
     const city = {
       id: `${properties.osm_type}/${properties.osm_id}`,
       name: properties.name,
+      state: properties.state ?? '',
+      country: properties.country ?? '',
       latitude: coordinates[1],
       longitude: coordinates[0],
     };
     onCitySelect(city);
     geocoder.clear();
   });
-  // Add the search control to the Cities panel.
+  // Add the search control to the Cities panel
   geocoder.addTo(searchContainer);
 };
 

@@ -523,9 +523,7 @@ html {
 }
 
 .field-wrapper {
-  align-items: center;
   display: flex;
-  flex-direction: row;
   gap: var(--spacing-xs);
   width: 100%;
 }
@@ -728,14 +726,6 @@ html {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-base);
-}
-
-.panel-group.group-horizontal {
-  flex-direction: row;
-}
-
-.panel-group.group-vertical {
-  flex-direction: column;
 }
 
 .section-group {
@@ -997,8 +987,29 @@ html {
   border-radius: var(--border-radius-sm);
 }
 
+.centred {
+  align-items: center;
+  justify-content: center;
+}
+
+.right-aligned {
+  justify-content: start;
+}
+
+.left-aligned {
+  justify-content: end;
+}
+
 .hidden {
   display: none;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
 }
 
 .footer-nav {
