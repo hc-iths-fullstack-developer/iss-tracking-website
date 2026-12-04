@@ -53,11 +53,10 @@
   --color-card-bg: #1b1e22;
   --color-card-bg-hover: #2c2c2c;
   --color-card-border: #2e3338;
-  --color-button-bg: #00f7ff09;
-  --color-button-bg-solid: #1a262a;
-  --color-button-bg-hover: #00f7ff1c;
-  --color-button-border: #00f7ff33;
-  --color-button-border-hover: #00f7ff33;
+  --color-button-bg: #1a262a;
+  --color-button-bg-hover: #18363a;
+  --color-button-border: #154F55;
+  --color-button-border-hover: #154F55;
   --color-button-text: #00f7ff;
   --color-button-text-hover: #00f7ff;
   --color-chart-bg: #2e33383b;
@@ -1072,7 +1071,7 @@ html {
   --ml-c-outline: var(--color-accent);
   --ml-c-icon-1: var(--color-button-text);
   --ml-c-icon-2: var(--color-button-text-hover);
-  --ml-c-bg-1: var(--color-button-bg-solid);
+  --ml-c-bg-1: var(--color-button-bg);
   --ml-c-bg-2: var(--color-button-bg-hover);
   --ml-c-bg-3: var(--color-button-bg-hover);
   --ml-c-link-1: var(--color-accent);
