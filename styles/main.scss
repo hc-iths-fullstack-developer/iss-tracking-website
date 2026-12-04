@@ -1388,16 +1388,26 @@ html {
     border-style: solid !important;
     border-width: var(--border-width-base) !important;
     font-size: var(--font-size-base) !important;
+    left: -1px !important;
+    right: -1px !important;
+    width: unset !important;
 
     > li {
       > a {
-        color: var(--color-text) !important;
+        transition:
+          var(--hover-background-color-effect), var(--hover-border-color-effect);
 
         &:hover {
-          background-color: var(--color-card-bg-hover) !important;
-          cursor: pointer;
+          background-color: var(--color-chart-bg) !important;
         }
       }
+    }
+  }
+
+  .maplibregl-ctrl-geocoder--pin-right {
+    > * {
+      right: 6px !important;
+      top: 6px !important;
     }
   }
 
@@ -1462,18 +1472,13 @@ html {
 .maplibregl-ctrl-geocoder--icon-search {
   fill: var(--color-text-subtle) !important;
   height: 16px !important;
+  left: 12px !important;
   top: 15px !important; //input height (46px) - icon height (16) / 2
   width: 16px !important;
-
-  @media screen and (min-width: 640px) {
-    height: 16px !important;
-    left: 12px !important;
-    width: 16px !important;
-  }
 }
 
-.maplibregl-ctrl-geocoder--result-title {
-  font-weight: var(--font-weight-button) !important;
+.maplibregl-ctrl-geocoder--result {
+  gap: var(--spacing-base);
 }
 
 .maplibregl-ctrl-geocoder--result-icon {
@@ -1481,6 +1486,30 @@ html {
   min-height: 12px !important;
   max-width: 12px !important;
   max-height: 12px !important;
-  padding-right: 12px !important;
+  padding-right: 0 !important;
+
+  path {
+    fill: var(--color-text-subtle) !important;
+  }
 }
+
+.maplibregl-ctrl-geocoder--result-title {
+  color: var(--color-text) !important;
+  font-weight: var(--font-weight-button) !important;
+}
+
+.maplibregl-ctrl-geocoder--result-address {
+  color: var(--color-text-subtle);
+}
+
+.maplibre-gl-geocoder--error {
+  align-items: center;
+  color: var(--color-text-subtle) !important;
+  display: flex;
+  font-size: var(--font-size-base);
+  height: var(--input-height);
+  justify-content: center;
+  padding: 6px 12px;
+}
+
 /* stylelint-enable selector-class-pattern */
