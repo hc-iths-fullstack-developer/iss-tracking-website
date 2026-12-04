@@ -577,20 +577,6 @@ html {
 }
 
 // List
-.city-list {
-  display: flex;
-  flex-direction: row;
-  gap: var(--spacing-base);
-  width: 100%;
-
-  .city-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-base);
-    width: var(--city-item-width);
-  }
-}
-
 .footer-list {
   color: var(--color-text-subtle);
   list-style: square inside;
@@ -754,6 +740,20 @@ html {
 
   @media (width >= $breakpoint-md) {
     grid-template-columns: 1fr;
+  }
+}
+
+.city-group {
+  display: grid;
+  gap: var(--spacing-base);
+  grid-template-columns: repeat(auto-fill, minmax(var(--footer-section-max-width), 1fr));
+  width: 100%;
+
+  .city-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+    width: var(--city-item-width);
   }
 }
 
