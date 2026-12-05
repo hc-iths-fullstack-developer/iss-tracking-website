@@ -35,7 +35,7 @@ const renderSavedCities = (map) => {
     // ----- ACTIONS -----
     // Actions Wrapper
     const cityActions = document.createElement('div');
-    cityActions.classList.add('city-actions');
+    cityActions.classList.add('city-actions', 'vertical');
     // Favourite button
     const favouriteButton = document.createElement('button');
     const favouriteButtonIcon = document.createElement('span');

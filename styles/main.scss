@@ -172,12 +172,10 @@ $p5-letter-space-6: -0.0243em;
   --city-item-width: 250px;
 
   --footer-min-height: 12.5rem;
-  --footer-width: 100%;
   --footer-section-max-width: 20rem;
 
   --header-height: 3.75rem;
   --header-min-width: #{$breakpoint-xs};
-  --header-width: 100%;
 
   --indicator-width: 0.625em;
   --indicator-height: 0.625em;
@@ -629,7 +627,6 @@ html {
 
 .city-actions {
   display: flex;
-  flex-direction: column;
   gap: var(--spacing-base);
 }
 
@@ -664,7 +661,17 @@ html {
   width: 100%;
 }
 
-.field-group-wrapper {
+.footer-wrapper {
+  padding-block: var(--header-height);
+}
+
+.status-wrapper {
+  display: flex;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.status-group-wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -746,10 +753,7 @@ html {
 .city-group {
   display: grid;
   gap: var(--spacing-base);
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(var(--footer-section-max-width), 1fr)
-  );
+  grid-template-columns: 1fr;
   width: 100%;
 
   .city-item {
@@ -758,10 +762,18 @@ html {
     gap: var(--spacing-base);
     width: var(--city-item-width);
   }
+
+  @media (width >= $breakpoint-sm) {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--footer-section-max-width), 1fr)
+    );
+  }
 }
 
 .footer-nav-group {
-  flex-basis: 0;
+  display: flex;
+  flex-direction: column;
 
   .footer-nav-item {
     display: flex;
@@ -1129,47 +1141,21 @@ html {
 }
 
 // ========================================
-// Utility
-// ========================================
-
-.centred {
-  align-items: center;
-  justify-content: center;
-}
-
-.right-aligned {
-  justify-content: start;
-}
-
-.left-aligned {
-  justify-content: end;
-}
-
-.hidden {
-  display: none;
-}
-
-.horizontal {
-  flex-direction: row;
-}
-
-.vertical {
-  flex-direction: column;
-}
-
-// ========================================
 // Navigation
 // ========================================
 
 .footer-nav {
   display: grid;
   gap: var(--spacing-base);
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(var(--footer-section-max-width), 1fr)
-  );
-  padding-block: var(--header-height);
+  grid-template-columns: 1fr;
   width: 100%;
+
+  @media (width >= $breakpoint-sm) {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--footer-section-max-width), 1fr)
+    );
+  }
 }
 
 .header-nav {
@@ -1206,7 +1192,7 @@ html {
   border-top-width: var(--border-width-base);
   grid-area: footer;
   min-height: var(--footer-min-height);
-  width: var(--footer-width);
+  width: 100%;
   z-index: var(--hell-index);
 }
 
@@ -1221,7 +1207,7 @@ html {
   min-width: var(--header-min-width);
   position: fixed;
   top: 0;
-  width: var(--header-width);
+  width: 100%;
   z-index: var(--heaven-index);
 
   .container {
@@ -1235,6 +1221,35 @@ html {
   min-height: calc(100dvh - var(--header-height));
   width: 100%;
   z-index: var(--earth-index);
+}
+
+// ========================================
+// Utility
+// ========================================
+
+.centred {
+  align-items: center;
+  justify-content: center;
+}
+
+.right-aligned {
+  justify-content: start;
+}
+
+.left-aligned {
+  justify-content: end;
+}
+
+.hidden {
+  display: none;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
 }
 
 // ========================================
