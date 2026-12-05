@@ -9,10 +9,13 @@
   },
   "dependencies": {
     "@maplibre/maplibre-gl-geocoder": "^1.9.5",
+    "3d-tiles-renderer": "^0.5.4",
     "chart.js": "^4.6.2",
     "chartjs-adapter-date-fns": "^3.0.0",
     "date-fns": "^4.4.0",
     "maplibre-gl": "^6.19.0",
-    "maplibre-theme": "^1.0.0"
+    "maplibre-gl-three": "^3.1.0",
+    "maplibre-theme": "^1.0.0",
+    "three": "^0.187.0"
   }
 }
