@@ -18,6 +18,8 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 // https://makewithmaplibre.com/globe/
 import { daylightProtocol } from '../map/protocols.js';
 import { mapStyle } from '../map/style.js';
+// 3d scene
+import { initialize3DScene } from '../map/3d-scene-layer.js';
 
 // 1. Registration of necessary functions from the MapLibre Library
 // https://maplibre.org/maplibre-gl-js/docs/API/functions/addProtocol/
@@ -84,7 +86,6 @@ const initializeISSMap = () => {
   });
 
   // 6. Automatic globe rotation
-
   // Rotation settings
   const ROTATION_DELAY = 3000;
   const ROTATION_DURATION = 2000;
@@ -165,7 +166,14 @@ const initializeISSMap = () => {
   });
 
   // Start rotation once the map has loaded
-  map.once('load', spinGlobe);
+  // Add 3dScene
+  map.once('load', () => {
+    spinGlobe();
+
+    initialize3DScene(map).catch((error) => {
+      console.error('Failed to initialize the 3D scene:', error);
+    });
+  });
 
   return map;
 };
