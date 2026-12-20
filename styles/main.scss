@@ -332,6 +332,8 @@ html {
   }
 }
 
+.dialog-title {}
+
 .emphasis {
   color: var(--color-accent);
   font-weight: var(--font-weight-heading-emphasis);
@@ -579,6 +581,12 @@ html {
     width: 100%;
   }
 }
+
+// Dialog
+
+.dialog {}
+
+.dialog-header {}
 
 // Section
 
@@ -1007,6 +1015,12 @@ html {
   height: 100%;
   border: 0;
 }
+
+// ========================================
+// Form
+// ========================================
+
+.form {}
 
 // Form Elements
 

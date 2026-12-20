@@ -106,7 +106,7 @@
             observation locations around the world.
           </p>
           <div class="panel-group">
-            <!-- Pass predictions go here -->
+            <!-- Pass predictions -->
             <section
               id="pass-predictions"
               aria-labelledby="pass-predictions-title"
@@ -134,7 +134,7 @@
                 </div>
               </div>
             </section>
-
+            <!-- Observation Locations -->
             <section
               id="cities"
               aria-labelledby="cities-title"
@@ -146,8 +146,8 @@
               >
                 Observation Locations
               </h2>
-              <!-- City search -->
               <div class="card-flex-group vertical">
+                <!-- City search card-->
                 <div class="card">
                   <div
                     id="city-search"
@@ -155,12 +155,12 @@
                   ></div>
                 </div>
                 <div class="card-flex-group horizontal">
+                  <!-- Saved cities card-->
                   <article class="card">
                     <div class="card-header">
                       <span class="card-icon icon-location"></span>
                       <h3 class="card-title">Searched Cities</h3>
                     </div>
-                    <!-- Saved cities -->
                     <div class="card-contents">
                       <ul
                         id="saved-cities-list"
@@ -169,12 +169,12 @@
                       ></ul>
                     </div>
                   </article>
+                  <!-- Favourite cities card -->
                   <article class="card">
                     <div class="card-header">
                       <span class="card-icon icon-unfavourite"></span>
                       <h3 class="card-title">Favourite Cities</h3>
                     </div>
-                    <!-- Saved cities -->
                     <div class="card-contents">
                       <ul
                         id="favorite-cities-list"
@@ -186,6 +186,77 @@
                 </div>
               </div>
             </section>
+            <!-- Add / Edit City Dialog -->
+            <dialog
+              id="city-dialog"
+              class="dialog"
+            >
+              <form
+                id="city-form"
+                class="form"
+              >
+                <div class="dialog-header">
+                  <h2
+                    id="city-dialog-title"
+                    class="dialog-title"
+                  >
+                    Add Favourite City
+                  </h2>
+                  <button
+                    id="close-city-dialog"
+                    type="button"
+                    class="button"
+                    aria-label="Close dialog"
+                  >
+                    <span class="button-icon icon-close"></span>
+                  </button>
+                </div>
+                <div class="field-wrapper">
+                  <label
+                    class="label-text label-small"
+                    for="city-name"
+                    >City name</label
+                  >
+                  <input
+                    id="city-name"
+                    name="name"
+                    type="text"
+                    required
+                  >
+                </div>
+                <div class="field-wrapper">
+                  <label
+                    class="label-text label-small"
+                    for="city-population"
+                    >Population</label
+                  >
+                  <input
+                    id="city-population"
+                    name="population"
+                    type="number"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </div>
+                <div class="dialog-actions">
+                  <button
+                    id="cancel-city-dialog"
+                    type="button"
+                    class="button"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    id="submit-city"
+                    type="submit"
+                    class="button"
+                  >
+                    Add City
+                  </button>
+                </div>
+              </form>
+            </dialog>
           </div>
         </div>
       </div>
