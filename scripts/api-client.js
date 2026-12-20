@@ -65,6 +65,21 @@ const getAvanceraCitiesData = async () => {
   }
 };
 
+// Add a city to the Cities API
+const addAvanceraCity = async (city) => {
+  try {
+    const response = await axios.post(AVANCERA_CITIES_API_URL, {
+      name: city.name,
+      // Make sure to convert this to number as forms return strings
+      population: Number(city.population),
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error adding city:', error);
+    throw error;
+  }
+};
+
 const PHOTON_API_URL = 'https://photon.komoot.io/api/';
 // Search for Swedish cities using Photon.
 const getCitiesData = async (cityName) => {
@@ -73,17 +88,14 @@ const getCitiesData = async (cityName) => {
     return [];
   }
   try {
-    const response = await axios.get(
-      PHOTON_API_URL,
-      {
-        params: {
-          q: cityName.trim(),
-          countrycode: 'SE',
-          layer: 'city',
-          limit: 5,
-        },
+    const response = await axios.get(PHOTON_API_URL, {
+      params: {
+        q: cityName.trim(),
+        countrycode: 'SE',
+        layer: 'city',
+        limit: 5,
       },
-    );
+    });
     // Convert Photon saved city object
     const cities = response.data.features.map((feature) => {
       const properties = feature.properties;
@@ -102,8 +114,8 @@ const getCitiesData = async (cityName) => {
   }
 };
 
-
 export {
+  addAvanceraCity,
   getAvanceraCitiesData,
   getCitiesData,
   getHistoricalISSData,
