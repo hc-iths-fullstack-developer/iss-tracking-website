@@ -1,103 +1,119 @@
-// This module is responsible for displaying saved cities
+// This module is responsible for displaying saved and favourite cities
 import {
   getSavedCities,
   removeSavedCity,
   toggleFavouriteCity,
   toggleCityOnMap,
 } from './cities-controller.js';
+
 import { addCityMarker, removeCityMarker } from './orbit-map-controller.js';
 
-// Get the saved cities list element
+// Get the city list elements
 const savedCitiesList = document.getElementById('saved-cities-list');
+const favouriteCitiesList = document.getElementById('favorite-cities-list');
 
-// Display saved cities
-const renderSavedCities = (map) => {
-  if (!savedCitiesList) {
+// Create a city action button
+const createCityButton = (icon, text, callback) => {
+  const button = document.createElement('button');
+  const buttonIcon = document.createElement('span');
+  const buttonText = document.createElement('span');
+
+  button.classList.add('button');
+  buttonIcon.classList.add('button-icon', icon);
+  buttonText.classList.add('button-text');
+  buttonText.textContent = text;
+
+  button.append(buttonIcon, buttonText);
+  button.addEventListener('click', callback);
+
+  return button;
+};
+
+// Render a city list
+const renderCityList = (map, list, cities) => {
+  if (!list) {
     return;
   }
-  const savedCities = getSavedCities();
-  savedCitiesList.replaceChildren();
-  savedCities.forEach((city) => {
-    // ----- CITY -----
+
+  list.replaceChildren();
+
+  cities.forEach((city) => {
+    // City
     const cityWrapper = document.createElement('div');
     cityWrapper.classList.add('field-wrapper', 'vertical', 'right-aligned');
-    // City
+
     const cityItem = document.createElement('li');
     cityItem.classList.add('city-item');
-    // City name
+
     const cityName = document.createElement('span');
     cityName.textContent = city.name;
     cityName.classList.add('status-text');
-    // City Country
+
     const cityCountry = document.createElement('span');
     cityCountry.textContent = city.country;
     cityCountry.classList.add('label-text', 'label-small');
-    // ----- ACTIONS -----
-    // Actions Wrapper
+
+    // Actions
     const cityActions = document.createElement('div');
     cityActions.classList.add('city-actions', 'vertical');
+
     // Favourite button
-    const favouriteButton = document.createElement('button');
-    const favouriteButtonIcon = document.createElement('span');
-    const favouriteButtonText = document.createElement('span');
-    const favouriteIconClass = city.isFavourite
-      ? ['button-icon', 'icon-unfavourite']
-      : ['button-icon', 'icon-favourite'];
-    favouriteButtonIcon.classList.add(...favouriteIconClass);
-    favouriteButtonText.textContent = city.isFavourite
-      ? 'Remove Favourite'
-      : 'Add Favourite';
-    favouriteButtonText.classList.add('button-text');
-    favouriteButton.classList.add('button');
-    favouriteButton.appendChild(favouriteButtonIcon);
-    favouriteButton.appendChild(favouriteButtonText);
-    favouriteButton.addEventListener('click', () => {
-      toggleFavouriteCity(city.id);
-      renderSavedCities(map);
-    });
+    const favouriteButton = createCityButton(
+      city.isFavourite ? 'icon-unfavourite' : 'icon-favourite',
+      city.isFavourite ? 'Remove Favourite' : 'Add Favourite',
+      () => {
+        toggleFavouriteCity(city.id);
+        renderCities(map);
+      },
+    );
+
     // Map visibility button
-    const mapButton = document.createElement('button');
-    const mapButtonIcon = document.createElement('span');
-    const mapButtonText = document.createElement('span');
-    const locationIconClass = city.isOnMap
-      ? ['button-icon', 'icon-no-location']
-      : ['button-icon', 'icon-location'];
-    mapButtonIcon.classList.add(...locationIconClass);
-    mapButtonText.textContent = city.isOnMap ? 'Hide on map' : 'Show on map';
-    mapButtonText.classList.add('button-text');
-    mapButton.classList.add('button');
-    mapButton.appendChild(mapButtonIcon);
-    mapButton.appendChild(mapButtonText);
-    mapButton.addEventListener('click', () => {
-      toggleCityOnMap(city.id);
-      if (city.isOnMap) {
-        removeCityMarker(city.id);
-      } else {
-        addCityMarker(map, city);
-      }
-      renderSavedCities(map);
-    });
+    const mapButton = createCityButton(
+      city.isOnMap ? 'icon-no-location' : 'icon-location',
+      city.isOnMap ? 'Hide on map' : 'Show on map',
+      () => {
+        toggleCityOnMap(city.id);
+        if (city.isOnMap) {
+          removeCityMarker(city.id);
+        } else {
+          addCityMarker(map, city);
+        }
+        renderCities(map);
+      },
+    );
+
     // Remove button
-    const removeButton = document.createElement('button');
-    const removeButtonIcon = document.createElement('span');
-    const removeButtonText = document.createElement('span');
-    removeButtonIcon.classList.add('button-icon', 'icon-remove');
-    removeButtonText.classList.add('button-text');
-    removeButtonText.textContent = 'Remove';
-    removeButton.classList.add('button');
-    removeButton.appendChild(removeButtonIcon);
-    removeButton.appendChild(removeButtonText);
-    removeButton.addEventListener('click', () => {
+    const removeButton = createCityButton('icon-remove', 'Remove', () => {
       removeCityMarker(city.id);
       removeSavedCity(city.id);
-      renderSavedCities(map);
+      renderCities(map);
     });
-    // Add elements to the city list item.
     cityActions.append(favouriteButton, mapButton, removeButton);
     cityWrapper.append(cityCountry, cityName);
     cityItem.append(cityWrapper, cityActions);
-    savedCitiesList.appendChild(cityItem);
+    list.appendChild(cityItem);
   });
 };
 
-export { renderSavedCities };
+// Render both city lists
+const renderCities = (map) => {
+  const savedCities = getSavedCities();
+
+  const searchedCities = savedCities.filter((city) => !city.isFavourite);
+  const favouriteCities = savedCities.filter((city) => city.isFavourite);
+
+  renderCityList(map, savedCitiesList, searchedCities);
+  renderCityList(map, favouriteCitiesList, favouriteCities);
+};
+
+// Display searched cities
+const renderSavedCities = (map) => {
+  renderCities(map);
+};
+
+// Display favourite cities
+const renderFavouriteCities = (map) => {
+  renderCities(map);
+};
+
+export { renderSavedCities, renderFavouriteCities };

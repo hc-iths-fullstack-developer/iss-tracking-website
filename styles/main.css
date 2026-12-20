@@ -332,7 +332,6 @@ html {
   border-style: solid;
   border-width: var(--border-width-base);
   display: flex;
-  flex-basis: 0;
   flex-direction: column;
   gap: var(--spacing-base);
   padding: var(--spacing-base);
@@ -398,8 +397,16 @@ html {
   mask-image: url("/images/altitude-icon.svg");
 }
 
+.card-icon.icon-unfavourite {
+  mask-image: url("/images/unfavourite-icon.svg");
+}
+
 .card-icon.icon-latitude {
   mask-image: url("/images/latitude-icon.svg");
+}
+
+.card-icon.icon-location {
+  mask-image: url("/images/no-location-icon.svg");
 }
 
 .card-icon.icon-longitude {
@@ -412,10 +419,6 @@ html {
 
 .card-icon.icon-velocity {
   mask-image: url("/images/velocity-icon.svg");
-}
-
-.card-icon.icon-location {
-  mask-image: url("/images/no-location-icon.svg");
 }
 
 .card-chart {
@@ -586,7 +589,7 @@ html {
   width: 100%;
 }
 
-.card-group {
+.card-grid-group {
   align-items: stretch;
   display: grid;
   gap: var(--spacing-base);
@@ -594,15 +597,21 @@ html {
 }
 
 @media (width >= 40rem) {
-  .card-group {
+  .card-grid-group {
     grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
   }
 }
 
-.card-group-observation-locations {
+.card-flex-group {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--spacing-base);
+}
+
+@media (width >= 40rem) {
+  .card-flex-group {
+    flex-wrap: nowrap;
+  }
 }
 
 .card-group-position-telemetry {
@@ -618,14 +627,14 @@ html {
   }
 }
 
-.city-group {
-  display: grid;
+.city-group-list {
+  display: flex;
+  flex-direction: column;
   gap: var(--spacing-base);
-  grid-template-columns: 1fr;
   width: 100%;
 }
 
-.city-group .city-item {
+.city-group-list .city-item {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-base);
@@ -633,7 +642,7 @@ html {
 }
 
 @media (width >= 40rem) {
-  .city-group {
+  .city-group-list {
     grid-template-columns: repeat(auto-fill, minmax(var(--footer-section-max-width), 1fr));
   }
 }

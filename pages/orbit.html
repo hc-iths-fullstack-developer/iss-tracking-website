@@ -146,26 +146,44 @@
               >
                 Observation Locations
               </h2>
-              <div class="card-group-observation-locations">
-                <article class="card">
-                  <div class="card-header">
-                    <span class="card-icon icon-location"></span>
-                    <h3 class="card-title">Saved Cities</h3>
-                  </div>
-                  <!-- City search -->
+              <!-- City search -->
+              <div class="card-flex-group vertical">
+                <div class="card">
                   <div
                     id="city-search"
                     class="city-search"
                   ></div>
-                  <!-- Saved cities -->
-                  <div class="card-contents">
-                    <ul
-                      id="saved-cities-list"
-                      aria-live="polite"
-                      class="city-group"
-                    ></ul>
-                  </div>
-                </article>
+                </div>
+                <div class="card-flex-group horizontal">
+                  <article class="card">
+                    <div class="card-header">
+                      <span class="card-icon icon-location"></span>
+                      <h3 class="card-title">Searched Cities</h3>
+                    </div>
+                    <!-- Saved cities -->
+                    <div class="card-contents">
+                      <ul
+                        id="saved-cities-list"
+                        aria-live="polite"
+                        class="city-group-list"
+                      ></ul>
+                    </div>
+                  </article>
+                  <article class="card">
+                    <div class="card-header">
+                      <span class="card-icon icon-unfavourite"></span>
+                      <h3 class="card-title">Favourite Cities</h3>
+                    </div>
+                    <!-- Saved cities -->
+                    <div class="card-contents">
+                      <ul
+                        id="favorite-cities-list"
+                        aria-live="polite"
+                        class="city-group-list"
+                      ></ul>
+                    </div>
+                  </article>
+                </div>
               </div>
             </section>
           </div>
