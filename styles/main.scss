@@ -169,7 +169,7 @@ $p5-letter-space-6: -0.0243em;
 
   --chart-height: 9.375rem;
 
-  --city-item-width: 250px;
+  --city-item-max-width: 250px;
 
   --footer-min-height: 12.5rem;
   --footer-section-max-width: 20rem;
@@ -580,37 +580,6 @@ html {
   }
 }
 
-// List
-.footer-list {
-  color: var(--color-text-subtle);
-  list-style: square inside;
-  margin-bottom: var(--spacing-base);
-
-  .footer-list-item {
-    display: list-item;
-  }
-}
-
-// Grid
-.grid {
-  align-items: center;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-base);
-  width: 100%;
-
-  .grid-cell {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-base);
-    width: 100%;
-  }
-
-  @media (width >= $breakpoint-md) {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
-
 // Section
 
 .section {
@@ -629,7 +598,7 @@ html {
 
 // Containers
 
-.city-actions {
+.city-actions-wrapper {
   display: flex;
   gap: var(--spacing-base);
 }
@@ -768,7 +737,8 @@ html {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-base);
-    width: var(--city-item-width);
+    max-width: var(--city-item-max-width);
+    width: 100%;
   }
 
   @media (width >= $breakpoint-sm) {
@@ -776,6 +746,16 @@ html {
       auto-fill,
       minmax(var(--footer-section-max-width), 1fr)
     );
+  }
+}
+
+.footer-list {
+  color: var(--color-text-subtle);
+  list-style: square inside;
+  margin-bottom: var(--spacing-base);
+
+  .footer-list-item {
+    display: list-item;
   }
 }
 
@@ -790,6 +770,25 @@ html {
     .link {
       line-height: var(--line-height-base);
     }
+  }
+}
+
+.grid {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-base);
+  width: 100%;
+
+  .grid-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+    width: 100%;
+  }
+
+  @media (width >= $breakpoint-md) {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 
@@ -1135,9 +1134,9 @@ html {
   color: var(--color-text);
   font-family: 'Saira Condensed', sans-serif;
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-button);
+  // font-weight: var(--font-weight-button);
   height: var(--input-height);
-  letter-spacing: var(--letter-space-2xs);
+  // letter-spacing: var(--letter-space-2xs);
   line-height: var(--line-height-base);
   outline-offset: calc(var(--border-width-sm) * -1);
   padding: var(--spacing-xs);

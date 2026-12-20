@@ -83,7 +83,7 @@
   --card-max-width: max-content;
   --card-preview-text-min-height: 6rem;
   --chart-height: 9.375rem;
-  --city-item-width: 250px;
+  --city-item-max-width: 250px;
   --footer-min-height: 12.5rem;
   --footer-section-max-width: 20rem;
   --header-height: 3.75rem;
@@ -441,37 +441,6 @@ html {
   width: 100%;
 }
 
-.footer-list {
-  color: var(--color-text-subtle);
-  list-style: square inside;
-  margin-bottom: var(--spacing-base);
-}
-
-.footer-list .footer-list-item {
-  display: list-item;
-}
-
-.grid {
-  align-items: center;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-base);
-  width: 100%;
-}
-
-.grid .grid-cell {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-base);
-  width: 100%;
-}
-
-@media (width >= 80rem) {
-  .grid {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
-
 .section {
   padding: var(--spacing-base);
 }
@@ -484,7 +453,7 @@ html {
   width: 100%;
 }
 
-.city-actions {
+.city-actions-wrapper {
   display: flex;
   gap: var(--spacing-base);
 }
@@ -638,13 +607,24 @@ html {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-base);
-  width: var(--city-item-width);
+  max-width: var(--city-item-max-width);
+  width: 100%;
 }
 
 @media (width >= 40rem) {
   .city-group-list {
     grid-template-columns: repeat(auto-fill, minmax(var(--footer-section-max-width), 1fr));
   }
+}
+
+.footer-list {
+  color: var(--color-text-subtle);
+  list-style: square inside;
+  margin-bottom: var(--spacing-base);
+}
+
+.footer-list .footer-list-item {
+  display: list-item;
 }
 
 .footer-nav-group {
@@ -659,6 +639,27 @@ html {
 
 .footer-nav-group .footer-nav-item .link {
   line-height: var(--line-height-base);
+}
+
+.grid {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-base);
+  width: 100%;
+}
+
+.grid .grid-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
+  width: 100%;
+}
+
+@media (width >= 80rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 }
 
 .header-nav-group {
@@ -996,9 +997,7 @@ html {
   color: var(--color-text);
   font-family: "Saira Condensed", sans-serif;
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-button);
   height: var(--input-height);
-  letter-spacing: var(--letter-space-2xs);
   line-height: var(--line-height-base);
   outline-offset: calc(var(--border-width-sm) * -1);
   padding: var(--spacing-xs);

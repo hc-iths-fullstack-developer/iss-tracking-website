@@ -55,7 +55,7 @@ const renderCityList = (map, list, cities) => {
 
     // Actions
     const cityActions = document.createElement('div');
-    cityActions.classList.add('city-actions', 'vertical');
+    cityActions.classList.add('city-actions-wrapper', 'vertical');
 
     // Favourite button
     const favouriteButton = createCityButton(
