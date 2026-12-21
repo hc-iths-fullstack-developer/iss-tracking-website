@@ -80,9 +80,41 @@ const addAvanceraCity = async (city) => {
   }
 };
 
+// Update a favourite city in Avancera
+const updateAvanceraCity = async (city) => {
+  try {
+    const response = await axios.put(
+      `${AVANCERA_CITIES_API_URL}/${city.id}`,
+      {
+        name: city.name,
+        population: Number(city.population),
+      },
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Error updating city:', error);
+    throw error;
+  }
+};
+
+// Remove a favourite city from Avancera
+const deleteAvanceraCity = async (cityId) => {
+  try {
+    const response = await axios.delete(
+      `${AVANCERA_CITIES_API_URL}/${cityId}`,
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Error deleting city:', error);
+    throw error;
+  }
+};
+
 export {
   addAvanceraCity,
+  deleteAvanceraCity,
   getAvanceraCitiesData,
   getHistoricalISSData,
   getISSData,
+  updateAvanceraCity,
 };
