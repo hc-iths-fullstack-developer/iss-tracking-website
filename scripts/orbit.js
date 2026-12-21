@@ -9,7 +9,10 @@ import {
   getSavedCities,
 } from './controllers/cities-controller.js';
 import { getAvanceraCitiesData, getISSData } from './api-client.js';
-import { renderSavedCities, renderFavouriteCities } from './controllers/city-list-controller.js';
+import {
+  renderSavedCities,
+  renderFavouriteCities,
+} from './controllers/city-list-controller.js';
 import { updateISSMarker } from './controllers/main-map-controller.js';
 import { initializeCityDialog } from './controllers/cities-dialog.js';
 // Initialize the orbit map
@@ -41,7 +44,6 @@ const initializeCities = async () => {
   if (!cities) {
     return;
   }
-  console.log('Available Avancera cities:', cities);
 };
 
 // Initialize management of cities

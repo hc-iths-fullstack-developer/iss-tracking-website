@@ -83,7 +83,7 @@ const addAvanceraCity = async (city) => {
 const PHOTON_API_URL = 'https://photon.komoot.io/api/';
 // Search for Swedish cities using Photon.
 const getCitiesData = async (cityName) => {
-  // Ignore empty searches.
+  // Ignore empty searches
   if (!cityName.trim()) {
     return [];
   }

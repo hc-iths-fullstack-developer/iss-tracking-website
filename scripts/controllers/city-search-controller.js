@@ -75,6 +75,7 @@ const initializeCitySearch = (onCitySelect) => {
       name: properties.name,
       state: properties.state ?? '',
       country: properties.country ?? '',
+      population: properties.population ? Number(properties.population) : null,
       latitude: coordinates[1],
       longitude: coordinates[0],
     };

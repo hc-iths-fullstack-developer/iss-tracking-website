@@ -6,13 +6,18 @@ const cityDialog = document.getElementById('city-dialog');
 const cityForm = document.getElementById('city-form');
 const cityNameInput = document.getElementById('city-name-input');
 const cityPopulationInput = document.getElementById('city-population-input');
-const closeCityDialogButton = document.getElementById('close-city-dialog-button');
-const cancelCityDialogButton = document.getElementById('cancel-city-dialog-button');
+const closeCityDialogButton = document.getElementById(
+  'close-city-dialog-button',
+);
+const cancelCityDialogButton = document.getElementById(
+  'cancel-city-dialog-button',
+);
 
 // Open dialog
 const openAddCityDialog = (city) => {
   cityForm.reset();
   cityNameInput.value = city.name;
+  cityPopulationInput.value = city.population ?? '';
   cityDialog.showModal();
   cityPopulationInput.focus();
 };
