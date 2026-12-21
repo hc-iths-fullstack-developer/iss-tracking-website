@@ -5,7 +5,11 @@ import {
   toggleCityOnMap,
 } from './cities-controller.js';
 import { getAvanceraCitiesData } from '../api-client.js';
-import { openAddCityDialog } from './cities-dialog.js';
+import {
+  openAddCityDialog,
+  openEditCityDialog,
+  openDeleteCityDialog,
+} from './cities-dialog.js';
 import { addCityMarker, removeCityMarker } from './orbit-map-controller.js';
 
 // Get the city list elements
@@ -60,7 +64,6 @@ const renderCityList = (map, list, cities, favouriteCities = []) => {
         openAddCityDialog(city);
       },
     );
-
     favouriteButton.disabled = isFavourite;
     // Map visibility button
     const mapButton = createCityButton(
@@ -77,7 +80,7 @@ const renderCityList = (map, list, cities, favouriteCities = []) => {
       },
     );
     // Remove button
-    const removeButton = createCityButton('icon-remove', 'Remove', () => {
+    const removeButton = createCityButton('icon-delete', 'Remove', () => {
       removeCityMarker(city.id);
       removeSavedCity(city.id);
       renderSavedCities(map);
@@ -93,7 +96,6 @@ const renderCityList = (map, list, cities, favouriteCities = []) => {
 const renderSavedCities = async (map) => {
   const savedCities = getSavedCities();
   const favouriteCities = await getAvanceraCitiesData();
-
   renderCityList(map, savedCitiesList, savedCities, favouriteCities ?? []);
 };
 
@@ -109,6 +111,7 @@ const renderFavouriteCities = async () => {
   }
   favouriteCitiesList.replaceChildren();
   favouriteCities.forEach((city) => {
+    // City
     const cityItem = document.createElement('li');
     cityItem.classList.add('city-item');
     const cityName = document.createElement('span');
@@ -120,7 +123,19 @@ const renderFavouriteCities = async () => {
     const cityWrapper = document.createElement('div');
     cityWrapper.classList.add('field-wrapper', 'vertical', 'start-justified');
     cityWrapper.append(cityName, cityPopulation);
-    cityItem.appendChild(cityWrapper);
+    // Actions
+    const cityActions = document.createElement('div');
+    cityActions.classList.add('city-actions-wrapper', 'vertical');
+    // Edit button
+    const editButton = createCityButton('icon-edit', 'Edit', () => {
+      openEditCityDialog(city);
+    });
+    // Remove button
+    const removeButton = createCityButton('icon-delete', 'Remove', () => {
+      openDeleteCityDialog(city);
+    });
+    cityActions.append(editButton, removeButton);
+    cityItem.append(cityWrapper, cityActions);
     favouriteCitiesList.appendChild(cityItem);
   });
 };

@@ -508,7 +508,7 @@ html {
   flex-direction: row;
   gap: var(--spacing-base);
   justify-content: space-between;
-  margin-bottom: var(--spacing-base);
+  margin-bottom: calc(var(--spacing-base) * 3);
   width: 100%;
 }
 
@@ -536,6 +536,10 @@ html {
 
 .button-square-wrapper {
   width: var(--button-wrapper-square-width);
+}
+
+.button-auto-wrapper {
+  width: auto;
 }
 
 .city-actions-wrapper {
@@ -581,7 +585,7 @@ html {
   flex-direction: column;
   gap: var(--spacing-base);
   justify-content: end;
-  margin-top: var(--spacing-base);
+  margin-top: calc(var(--spacing-base) * 4);
   width: 100%;
 }
 
@@ -1017,6 +1021,10 @@ html {
   text-transform: uppercase;
 }
 
+.button .button-text.primary {
+  color: var(--color-button-text);
+}
+
 .button .button-text.secondary {
   color: var(--color-text-subtle);
 }
@@ -1036,12 +1044,36 @@ html {
   width: var(--font-size-xs);
 }
 
+.button .button-icon.primary {
+  background-color: var(--color-button-text);
+}
+
+.button .button-icon.secondary {
+  background-color: var(--color-text-subtle);
+}
+
+.button .button-icon.subtle {
+  background-color: var(--color-text-subtle);
+}
+
+.button .button-icon.icon-close {
+  mask-image: url("../images/close-icon.svg");
+}
+
 .button .button-icon.icon-connect {
   mask-image: url("../images/connect-icon.svg");
 }
 
+.button .button-icon.icon-delete {
+  mask-image: url("../images/delete-icon.svg");
+}
+
 .button .button-icon.icon-disconnect {
   mask-image: url("../images/disconnect-icon.svg");
+}
+
+.button .button-icon.icon-edit {
+  mask-image: url("../images/edit-icon.svg");
 }
 
 .button .button-icon.icon-favourite {
@@ -1072,12 +1104,14 @@ html {
   mask-image: url("../images/update-icon.svg");
 }
 
-.button .button-icon.secondary {
-  background-color: var(--color-text-subtle);
+.button.primary {
+  background-color: var(--color-button-bg);
+  border-color: var(--color-button-border);
 }
 
-.button .button-icon.subtle {
-  background-color: var(--color-text-subtle);
+.button.primary:not(:disabled):hover {
+  background-color: var(--color-button-bg-hover);
+  border-color: var(--color-button-border-hover);
 }
 
 .button.subtle {
@@ -1101,9 +1135,9 @@ html {
 }
 
 .button.small {
-  height: 26px;
-  padding: 6px;
-  width: 26px;
+  height: auto;
+  padding: 5px;
+  width: auto;
 }
 
 .button:disabled {

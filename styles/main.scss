@@ -654,7 +654,7 @@ html {
   flex-direction: row;
   gap: var(--spacing-base);
   justify-content: space-between;
-  margin-bottom: var(--spacing-base);
+  margin-bottom: calc(var(--spacing-base) * 3);
   width: 100%;
 }
 
@@ -686,6 +686,10 @@ html {
 
 .button-square-wrapper {
   width: var(--button-wrapper-square-width);
+}
+
+.button-auto-wrapper {
+  width: auto;
 }
 
 .city-actions-wrapper {
@@ -723,7 +727,7 @@ html {
   flex-direction: column;
   gap: var(--spacing-base);
   justify-content: end;
-  margin-top: var(--spacing-base);
+  margin-top: calc(var(--spacing-base) * 4);
   width: 100%;
 
   @media (width >= $breakpoint-sm) {
@@ -1158,6 +1162,10 @@ html {
     text-decoration: none;
     text-transform: uppercase;
 
+    &.primary {
+      color: var(--color-button-text);
+    }
+
     &.secondary {
       color: var(--color-text-subtle);
     }
@@ -1177,12 +1185,37 @@ html {
     transition: var(--hover-background-color-effect);
     width: var(--font-size-xs);
 
+    &.primary {
+      background-color: var(--color-button-text);
+    }
+
+    &.secondary {
+      background-color: var(--color-text-subtle);
+    }
+
+    &.subtle {
+      background-color: var(--color-text-subtle);
+    }
+
+    // Icons
+    &.icon-close {
+      mask-image: url('../images/close-icon.svg');
+    }
+
     &.icon-connect {
       mask-image: url('../images/connect-icon.svg');
     }
 
+    &.icon-delete {
+      mask-image: url('../images/delete-icon.svg');
+    }
+
     &.icon-disconnect {
       mask-image: url('../images/disconnect-icon.svg');
+    }
+
+    &.icon-edit {
+      mask-image: url('../images/edit-icon.svg');
     }
 
     &.icon-favourite {
@@ -1212,13 +1245,17 @@ html {
     &.icon-update {
       mask-image: url('../images/update-icon.svg');
     }
+  }
 
-    &.secondary {
-      background-color: var(--color-text-subtle);
-    }
+  &.primary {
+    background-color: var(--color-button-bg);
+    border-color: var(--color-button-border);
 
-    &.subtle {
-      background-color: var(--color-text-subtle);
+    &:not(:disabled) {
+      &:hover {
+        background-color: var(--color-button-bg-hover);
+        border-color: var(--color-button-border-hover);
+      }
     }
   }
 
@@ -1247,9 +1284,9 @@ html {
   }
 
   &.small {
-    height: 26px;
-    padding: 6px;
-    width: 26px;
+    height: auto;
+    padding: 5px;
+    width: auto;
   }
 
   &:disabled {
