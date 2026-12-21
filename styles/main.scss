@@ -561,31 +561,31 @@ html {
   width: var(--font-size-sm);
 
   &.icon-altitude {
-    mask-image: url('/images/altitude-icon.svg');
+    mask-image: url('../images/altitude-icon.svg');
   }
 
   &.icon-unfavourite {
-    mask-image: url('/images/unfavourite-icon.svg');
+    mask-image: url('../images/unfavourite-icon.svg');
   }
 
   &.icon-latitude {
-    mask-image: url('/images/latitude-icon.svg');
+    mask-image: url('../images/latitude-icon.svg');
   }
 
   &.icon-location {
-    mask-image: url('/images/no-location-icon.svg');
+    mask-image: url('../images/no-location-icon.svg');
   }
 
   &.icon-longitude {
-    mask-image: url('/images/longitude-icon.svg');
+    mask-image: url('../images/longitude-icon.svg');
   }
 
   &.icon-status {
-    mask-image: url('/images/status-icon.svg');
+    mask-image: url('../images/status-icon.svg');
   }
 
   &.icon-velocity {
-    mask-image: url('/images/velocity-icon.svg');
+    mask-image: url('../images/velocity-icon.svg');
   }
 }
 
@@ -1081,7 +1081,7 @@ html {
 .logo {
   background-color: var(--color-accent);
   height: var(--logo-size);
-  mask-image: url('/images/iss-logo.svg');
+  mask-image: url('../images/iss-logo.svg');
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -1098,7 +1098,7 @@ html {
   width: var(--font-size-sm);
 
   &.icon-iss {
-    mask-image: url('/images/iss-logo.svg');
+    mask-image: url('../images/iss-logo.svg');
   }
 }
 
@@ -1594,11 +1594,12 @@ html {
 
 .maplibregl-ctrl-attrib-button {
   align-items: center !important;
+  background-color: unset !important;
   background-image: unset !important;
+  bottom: 0;
   display: flex !important;
   height: calc(var(--input-height) - var(--border-width-base) * 2) !important;
   justify-content: center !important;
-  bottom: 0;
   transition:
     var(--hover-background-color-effect), var(--hover-border-color-effect);
   width: calc(var(--input-height) - var(--border-width-base) * 2) !important;
@@ -1624,6 +1625,7 @@ html {
   }
 
   @media screen {
+    background-color: unset !important;
     background-image: unset !important;
   }
 }

@@ -420,31 +420,31 @@ html {
 }
 
 .card-icon.icon-altitude {
-  mask-image: url("/images/altitude-icon.svg");
+  mask-image: url("../images/altitude-icon.svg");
 }
 
 .card-icon.icon-unfavourite {
-  mask-image: url("/images/unfavourite-icon.svg");
+  mask-image: url("../images/unfavourite-icon.svg");
 }
 
 .card-icon.icon-latitude {
-  mask-image: url("/images/latitude-icon.svg");
+  mask-image: url("../images/latitude-icon.svg");
 }
 
 .card-icon.icon-location {
-  mask-image: url("/images/no-location-icon.svg");
+  mask-image: url("../images/no-location-icon.svg");
 }
 
 .card-icon.icon-longitude {
-  mask-image: url("/images/longitude-icon.svg");
+  mask-image: url("../images/longitude-icon.svg");
 }
 
 .card-icon.icon-status {
-  mask-image: url("/images/status-icon.svg");
+  mask-image: url("../images/status-icon.svg");
 }
 
 .card-icon.icon-velocity {
-  mask-image: url("/images/velocity-icon.svg");
+  mask-image: url("../images/velocity-icon.svg");
 }
 
 .card-chart {
@@ -945,7 +945,7 @@ html {
 .logo {
   background-color: var(--color-accent);
   height: var(--logo-size);
-  mask-image: url("/images/iss-logo.svg");
+  mask-image: url("../images/iss-logo.svg");
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -963,7 +963,7 @@ html {
 }
 
 .map-marker.icon-iss {
-  mask-image: url("/images/iss-logo.svg");
+  mask-image: url("../images/iss-logo.svg");
 }
 
 .chart-placeholder {
@@ -1398,11 +1398,12 @@ html {
 
 .maplibregl-ctrl-attrib-button {
   align-items: center !important;
+  background-color: unset !important;
   background-image: unset !important;
+  bottom: 0;
   display: flex !important;
   height: calc(var(--input-height) - var(--border-width-base) * 2) !important;
   justify-content: center !important;
-  bottom: 0;
   transition: var(--hover-background-color-effect), var(--hover-border-color-effect);
   width: calc(var(--input-height) - var(--border-width-base) * 2) !important;
 }
@@ -1430,6 +1431,7 @@ html {
 
 @media screen {
   .maplibregl-ctrl-attrib-button {
+    background-color: unset !important;
     background-image: unset !important;
   }
 }
