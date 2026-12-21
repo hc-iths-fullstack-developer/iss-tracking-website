@@ -202,58 +202,66 @@
                   >
                     Add Favourite City
                   </h2>
-                  <button
-                    id="close-city-dialog"
-                    type="button"
-                    class="button"
-                    aria-label="Close dialog"
-                  >
-                    <span class="button-icon icon-close"></span>
-                  </button>
+                  <div class="button-square-wrapper">
+                    <button
+                      id="close-city-dialog-button"
+                      type="button"
+                      class="button secondary"
+                      aria-label="Close dialog"
+                    >
+                      <span class="button-icon icon-remove secondary"></span>
+                    </button>
+                  </div>
                 </div>
-                <div class="field-wrapper">
+                <div class="field-wrapper vertical start-justified">
                   <label
                     class="label-text label-small"
-                    for="city-name"
-                    >City name</label
+                    for="city-name-input"
+                    >City name *</label
                   >
                   <input
-                    id="city-name"
+                    id="city-name-input"
+                    class="field"
                     name="name"
-                    type="text"
                     required
+                    type="text"
                   >
                 </div>
-                <div class="field-wrapper">
+                <div class="field-wrapper vertical start-justified">
                   <label
                     class="label-text label-small"
-                    for="city-population"
-                    >Population</label
+                    for="city-population-input"
+                    >Population *</label
                   >
                   <input
-                    id="city-population"
+                    id="city-population-input"
+                    class="field"
                     name="population"
-                    type="number"
+                    required
                     min="0"
                     step="1"
-                    required
+                    type="number"
                   >
                 </div>
-                <div class="dialog-actions">
-                  <button
-                    id="cancel-city-dialog"
-                    type="button"
-                    class="button"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    id="submit-city"
-                    type="submit"
-                    class="button"
-                  >
-                    Add City
-                  </button>
+                <div class="dialog-actions-wrapper">
+                  <div class="button-wrapper">
+                    <button
+                      id="cancel-city-dialog-button"
+                      type="button"
+                      class="button secondary"
+                    >
+                      <span class="button-text secondary">Cancel</span>
+                    </button>
+                  </div>
+                  <div class="button-wrapper">
+                    <button
+                      id="submit-city"
+                      type="submit"
+                      class="button"
+                    >
+                      <span class="button-text">Add City</span>
+                    </button>
+                  </div>
                 </div>
               </form>
             </dialog>

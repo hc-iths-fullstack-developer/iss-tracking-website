@@ -9,8 +9,9 @@ import {
   getSavedCities,
 } from './controllers/cities-controller.js';
 import { getAvanceraCitiesData, getISSData } from './api-client.js';
-import { renderSavedCities } from './controllers/city-list-controller.js';
+import { renderSavedCities, renderFavouriteCities } from './controllers/city-list-controller.js';
 import { updateISSMarker } from './controllers/main-map-controller.js';
+import { initializeCityDialog } from './controllers/cities-dialog.js';
 // Initialize the orbit map
 // Get cities and add markers
 const orbitMap = initializeOrbitMap();
@@ -55,6 +56,10 @@ initializeCitySearch((city) => {
 
 // Display previously saved cities
 renderSavedCities(orbitMap);
+renderFavouriteCities();
+
+// Initialize the edit dialog for cities
+initializeCityDialog(renderFavouriteCities);
 
 // Update the ISS position every five seconds.
 updateISSPosition();

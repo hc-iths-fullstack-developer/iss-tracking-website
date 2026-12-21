@@ -2,10 +2,10 @@
 import {
   getSavedCities,
   removeSavedCity,
-  toggleFavouriteCity,
   toggleCityOnMap,
 } from './cities-controller.js';
-
+import { getAvanceraCitiesData } from '../api-client.js';
+import { openAddCityDialog } from './cities-dialog.js';
 import { addCityMarker, removeCityMarker } from './orbit-map-controller.js';
 
 // Get the city list elements
@@ -17,15 +17,12 @@ const createCityButton = (icon, text, callback) => {
   const button = document.createElement('button');
   const buttonIcon = document.createElement('span');
   const buttonText = document.createElement('span');
-
   button.classList.add('button');
   buttonIcon.classList.add('button-icon', icon);
   buttonText.classList.add('button-text');
   buttonText.textContent = text;
-
   button.append(buttonIcon, buttonText);
   button.addEventListener('click', callback);
-
   return button;
 };
 
@@ -34,39 +31,30 @@ const renderCityList = (map, list, cities) => {
   if (!list) {
     return;
   }
-
   list.replaceChildren();
-
   cities.forEach((city) => {
     // City
     const cityWrapper = document.createElement('div');
-    cityWrapper.classList.add('field-wrapper', 'vertical', 'right-aligned');
-
+    cityWrapper.classList.add('field-wrapper', 'vertical', 'start-justified');
     const cityItem = document.createElement('li');
     cityItem.classList.add('city-item');
-
     const cityName = document.createElement('span');
     cityName.textContent = city.name;
     cityName.classList.add('status-text');
-
     const cityCountry = document.createElement('span');
     cityCountry.textContent = city.country;
     cityCountry.classList.add('label-text', 'label-small');
-
     // Actions
     const cityActions = document.createElement('div');
     cityActions.classList.add('city-actions-wrapper', 'vertical');
-
     // Favourite button
     const favouriteButton = createCityButton(
-      city.isFavourite ? 'icon-unfavourite' : 'icon-favourite',
-      city.isFavourite ? 'Remove Favourite' : 'Add Favourite',
+      'icon-favourite',
+      'Add Favourite',
       () => {
-        toggleFavouriteCity(city.id);
-        renderCities(map);
+        openAddCityDialog(city);
       },
     );
-
     // Map visibility button
     const mapButton = createCityButton(
       city.isOnMap ? 'icon-no-location' : 'icon-location',
@@ -78,15 +66,14 @@ const renderCityList = (map, list, cities) => {
         } else {
           addCityMarker(map, city);
         }
-        renderCities(map);
+        renderSavedCities(map);
       },
     );
-
     // Remove button
     const removeButton = createCityButton('icon-remove', 'Remove', () => {
       removeCityMarker(city.id);
       removeSavedCity(city.id);
-      renderCities(map);
+      renderSavedCities(map);
     });
     cityActions.append(favouriteButton, mapButton, removeButton);
     cityWrapper.append(cityCountry, cityName);
@@ -95,25 +82,38 @@ const renderCityList = (map, list, cities) => {
   });
 };
 
-// Render both city lists
-const renderCities = (map) => {
-  const savedCities = getSavedCities();
-
-  const searchedCities = savedCities.filter((city) => !city.isFavourite);
-  const favouriteCities = savedCities.filter((city) => city.isFavourite);
-
-  renderCityList(map, savedCitiesList, searchedCities);
-  renderCityList(map, favouriteCitiesList, favouriteCities);
-};
-
-// Display searched cities
+// Render saved cities from Local Storage
 const renderSavedCities = (map) => {
-  renderCities(map);
+  const savedCities = getSavedCities();
+  renderCityList(map, savedCitiesList, savedCities);
 };
 
-// Display favourite cities
-const renderFavouriteCities = (map) => {
-  renderCities(map);
+// Render favourite cities from the Avancera API
+const renderFavouriteCities = async () => {
+  if (!favouriteCitiesList) {
+    return;
+  }
+  const favouriteCities = await getAvanceraCitiesData();
+  if (!favouriteCities) {
+    console.error('Could not display favourite cities.');
+    return;
+  }
+  favouriteCitiesList.replaceChildren();
+  favouriteCities.forEach((city) => {
+    const cityItem = document.createElement('li');
+    cityItem.classList.add('city-item');
+    const cityName = document.createElement('span');
+    cityName.textContent = city.name;
+    cityName.classList.add('status-text');
+    const cityPopulation = document.createElement('span');
+    cityPopulation.textContent = `Population: ${city.population.toLocaleString('sv-SE')}`;
+    cityPopulation.classList.add('label-text', 'label-small');
+    const cityWrapper = document.createElement('div');
+    cityWrapper.classList.add('field-wrapper', 'vertical', 'start-justified');
+    cityWrapper.append(cityName, cityPopulation);
+    cityItem.appendChild(cityWrapper);
+    favouriteCitiesList.appendChild(cityItem);
+  });
 };
 
 export { renderSavedCities, renderFavouriteCities };

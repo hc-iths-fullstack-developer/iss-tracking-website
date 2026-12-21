@@ -34,20 +34,11 @@ const addSavedCity = (city) => {
   }
   savedCities.push({
     ...city,
-    isFavourite: false,
     isOnMap: true,
   });
   setSavedCities(savedCities);
 };
 
-// Toggle favourite status of a city
-const toggleFavouriteCity = (cityId) => {
-  const savedCities = getSavedCities();
-  const updatedCities = savedCities.map((city) =>
-    city.id === cityId ? { ...city, isFavourite: !city.isFavourite } : city,
-  );
-  setSavedCities(updatedCities);
-};
 
 // Toggle city visibility on the map
 const toggleCityOnMap = (cityId) => {
@@ -70,5 +61,4 @@ export {
   getSavedCities,
   removeSavedCity,
   toggleCityOnMap,
-  toggleFavouriteCity,
 };

@@ -1,4 +1,4 @@
-// This module handles API fetching
+// This module handles API calls
 import axios from 'axios';
 
 const WHERE_THE_ISS_AT_API_URL =
