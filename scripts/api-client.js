@@ -80,44 +80,9 @@ const addAvanceraCity = async (city) => {
   }
 };
 
-const PHOTON_API_URL = 'https://photon.komoot.io/api/';
-// Search for Swedish cities using Photon.
-const getCitiesData = async (cityName) => {
-  // Ignore empty searches
-  if (!cityName.trim()) {
-    return [];
-  }
-  try {
-    const response = await axios.get(PHOTON_API_URL, {
-      params: {
-        q: cityName.trim(),
-        countrycode: 'SE',
-        layer: 'city',
-        limit: 5,
-      },
-    });
-    // Convert Photon saved city object
-    const cities = response.data.features.map((feature) => {
-      const properties = feature.properties;
-      const coordinates = feature.geometry.coordinates;
-      return {
-        id: `${properties.osm_type}/${properties.osm_id}`,
-        name: properties.name,
-        latitude: coordinates[1],
-        longitude: coordinates[0],
-      };
-    });
-    return cities;
-  } catch (error) {
-    console.error('Could not retrieve city search results:', error);
-    return null;
-  }
-};
-
 export {
   addAvanceraCity,
   getAvanceraCitiesData,
-  getCitiesData,
   getHistoricalISSData,
   getISSData,
 };
