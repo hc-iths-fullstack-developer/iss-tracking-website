@@ -27,7 +27,7 @@ const createCityButton = (icon, text, callback) => {
 };
 
 // Render a city list
-const renderCityList = (map, list, cities) => {
+const renderCityList = (map, list, cities, favouriteCities = []) => {
   if (!list) {
     return;
   }
@@ -48,13 +48,20 @@ const renderCityList = (map, list, cities) => {
     const cityActions = document.createElement('div');
     cityActions.classList.add('city-actions-wrapper', 'vertical');
     // Favourite button
+    const isFavourite = favouriteCities.some(
+      (favouriteCity) =>
+        favouriteCity.name.trim().toLowerCase() ===
+        city.name.trim().toLowerCase(),
+    );
     const favouriteButton = createCityButton(
       'icon-favourite',
-      'Add Favourite',
+      isFavourite ? 'Already a Favourite' : 'Add Favourite',
       () => {
         openAddCityDialog(city);
       },
     );
+
+    favouriteButton.disabled = isFavourite;
     // Map visibility button
     const mapButton = createCityButton(
       city.isOnMap ? 'icon-no-location' : 'icon-location',
@@ -83,9 +90,11 @@ const renderCityList = (map, list, cities) => {
 };
 
 // Render saved cities from Local Storage
-const renderSavedCities = (map) => {
+const renderSavedCities = async (map) => {
   const savedCities = getSavedCities();
-  renderCityList(map, savedCitiesList, savedCities);
+  const favouriteCities = await getAvanceraCitiesData();
+
+  renderCityList(map, savedCitiesList, savedCities, favouriteCities ?? []);
 };
 
 // Render favourite cities from the Avancera API

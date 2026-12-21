@@ -56,12 +56,15 @@ initializeCitySearch((city) => {
   renderSavedCities(orbitMap);
 });
 
-// Display previously saved cities
+// Display previously saved and favourite cities
 renderSavedCities(orbitMap);
 renderFavouriteCities();
 
-// Initialize the edit dialog for cities
-initializeCityDialog(renderFavouriteCities);
+// Initialize the city dialog
+initializeCityDialog(async () => {
+  await renderSavedCities(orbitMap);
+  await renderFavouriteCities();
+});
 
 // Update the ISS position every five seconds.
 updateISSPosition();
