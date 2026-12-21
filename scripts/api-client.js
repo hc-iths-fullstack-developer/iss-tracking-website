@@ -65,7 +65,7 @@ const getAvanceraCitiesData = async () => {
   }
 };
 
-// Add a city to the Cities API
+// Add a city to Avancera API
 const addAvanceraCity = async (city) => {
   try {
     const response = await axios.post(AVANCERA_CITIES_API_URL, {
@@ -80,29 +80,25 @@ const addAvanceraCity = async (city) => {
   }
 };
 
-// Update a favourite city in Avancera
+// Update a favourite city in Avancera API
 const updateAvanceraCity = async (city) => {
   try {
-    const response = await axios.put(
-      `${AVANCERA_CITIES_API_URL}/${city.id}`,
-      {
-        name: city.name,
-        population: Number(city.population),
-      },
-    );
+    const response = await axios.put(`${AVANCERA_CITIES_API_URL}/${city.id}`, {
+      id: city.id,
+      name: city.name,
+      population: Number(city.population),
+    });
     return response.data;
   } catch (error) {
-    console.error('Error updating city:', error);
+    console.error('Error updating city:', error.response?.data);
     throw error;
   }
 };
 
-// Remove a favourite city from Avancera
+// Remove a favourite city from Avancera API
 const deleteAvanceraCity = async (cityId) => {
   try {
-    const response = await axios.delete(
-      `${AVANCERA_CITIES_API_URL}/${cityId}`,
-    );
+    const response = await axios.delete(`${AVANCERA_CITIES_API_URL}/${cityId}`);
     return response.data;
   } catch (error) {
     console.error('Error deleting city:', error);
