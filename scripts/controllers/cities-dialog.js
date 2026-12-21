@@ -25,7 +25,7 @@ const cityPopulationField = cityPopulationInput.parentElement;
 
 // Create delete confirmation message
 const deleteMessage = document.createElement('p');
-deleteMessage.classList.add('status-text');
+deleteMessage.classList.add('paragraph');
 deleteMessage.hidden = true;
 cityNameField.before(deleteMessage);
 
